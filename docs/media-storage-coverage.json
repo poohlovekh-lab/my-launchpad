@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "selectionPolicy": "Durable local storage for credential-free DEMO review. No provider account is provisioned by this build.",
+  "selectedProvider": {
+    "id": "local",
+    "status": "local-demo",
+    "label": "Local demo (project-owned files)",
+    "externalAccount": false,
+    "implemented": true,
+    "codeReference": "src/lib/server/store.ts, src/app/api/storage/upload/route.ts, src/app/api/storage/asset/[id]/route.ts"
+  },
+  "alternatives": [
+    {
+      "id": "cloudinary",
+      "status": "unavailable",
+      "reason": "No adapter and no owner connection. Status stays blocked until a real authenticated upload and anonymous readback pass."
+    },
+    {
+      "id": "supabase",
+      "status": "unavailable",
+      "reason": "No bucket, policy or server-side service key. Service-role keys must never reach the browser."
+    },
+    {
+      "id": "pinata",
+      "status": "unavailable",
+      "reason": "No JWT or pinning verification. JWT stays server-side when it exists."
+    }
+  ],
+  "creatorExperience": {
+    "path": "File picker, drag & drop and mobile picker; URL entry is not offered as a substitute.",
+    "features": [
+      "immediate thumbnail",
+      "replace",
+      "remove",
+      "progress",
+      "cancel",
+      "retry",
+      "recoverable error"
+    ],
+    "walletInteraction": "None. The uploader never requests a signature or creates a token.",
+    "credentialsVisibleToCreator": false
+  },
+  "limits": {
+    "maxBytes": 2097152,
+    "minBytes": 32,
+    "maxDimension": 4096,
+    "minDimension": 32,
+    "allowedMime": [
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+      "image/gif"
+    ],
+    "rejectedContent": [
+      "image/svg+xml",
+      "text/html",
+      "any payload whose bytes contain <svg, <!doctype html, <html or <script"
+    ],
+    "serverValidation": "Magic-byte sniffing plus PNG/GIF/JPEG/WebP dimension parsing in src/lib/server/images.ts. Declared MIME must match actual bytes.",
+    "rateLimit": "Best-effort in-process limit: 12 uploads per minute per client key. Not a global quota."
+  },
+  "metadataPublication": {
+    "status": "blocked-by-configuration",
+    "reason": "Local DEMO assets are explicitly marked liveEligible: false. A localhost or blob URL cannot become live token metadata.",
+    "liveRequires": [
+      "Connected provider with server-side credentials",
+      "Anonymous readback of image with correct content type",
+      "Immutable token JSON referencing the verified image",
+      "Identity comparison before enabling live Create"
+    ]
+  },
+  "retention": {
+    "paths": "Unique asset ids per upload; replacing artwork produces a new asset id.",
+    "draftReferences": "Drafts store the asset id and URL; replacing invalidates the previous review.",
+    "publishedAssets": "Never overwritten or auto-deleted by this build (no deletion endpoint exists).",
+    "cleanup": "Manual operator action only."
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/storage/upload",
+      "returns": "provider, storage status, limits"
+    },
+    {
+      "method": "POST",
+      "path": "/api/storage/upload",
+      "accepts": "multipart/form-data file",
+      "returns": "asset metadata or a typed error"
+    },
+    {
+      "method": "GET",
+      "path": "/api/storage/asset/[id]",
+      "returns": "bytes with stored content type, immutable cache header"
+    }
+  ],
+  "testCases": [
+    {
+      "case": "DEMO file selection, preview, replace, remove",
+      "status": "not-executed",
+      "note": "UI path implemented; sandbox cannot run Next.js."
+    },
+    {
+      "case": "Draft + image persistence across reload/restart",
+      "status": "not-executed",
+      "note": "Store round-trip executed against a temp data dir (asset save/read, atomic JSON write, traversal rejection). Full start:local restart not run."
+    },
+    {
+      "case": "Operator Test connection against a real provider",
+      "status": "blocked",
+      "note": "No provider connected; button disabled with reason."
+    },
+    {
+      "case": "Anonymous readback identity match before signing",
+      "status": "blocked",
+      "note": "Only local readback exists; live publication disabled."
+    },
+    {
+      "case": "Invalid/oversized/SVG/HTML upload rejected",
+      "status": "executed",
+      "note": "test:domain server checks: valid PNG accepted with dimensions; MIME mismatch, SVG, HTML, undersized, oversized and unrecognised bytes rejected."
+    },
+    {
+      "case": "Cancel / retry / duplicate click",
+      "status": "covered-by-code",
+      "note": "XHR abort and retry implemented; asset ids are created only after a successful server response."
+    },
+    {
+      "case": "Secret-free bundle",
+      "status": "covered-by-code",
+      "note": "Only NEXT_PUBLIC_* values reach the client; provider keys are read by server code and never returned."
+    }
+  ],
+  "executionNote": "Executed with `npm run test:domain`: 14 server checks pass (byte inspection, storage round-trip, traversal rejection, JSON atomic write). No external provider was connected; live publication stays blocked. No browser session was available."
+}

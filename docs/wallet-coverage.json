@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "chain": { "name": "GIWA Sepolia", "chainId": 91342, "chainIdHex": "0x164ce", "testnet": true },
+  "implementation": "src/components/providers/wallet.tsx (EIP-6963 discovery + EIP-1193 fallback)",
+  "discovery": {
+    "eip6963": true,
+    "announceEvent": "eip6963:announceProvider",
+    "requestEvent": "eip6963:requestProvider",
+    "injectedFallback": "window.ethereum when no provider announced",
+    "providerListUi": "Header wallet dialog and /get-started list announced providers by name"
+  },
+  "connection": {
+    "accountRequest": "eth_requestAccounts, only after an explicit click",
+    "moduleScopeAccess": "None. window is touched inside effects/handlers only.",
+    "events": ["accountsChanged", "chainChanged", "disconnect"],
+    "disconnect": "Local detach and listener cleanup. EIP-1193 has no wallet-side disconnect call."
+  },
+  "network": {
+    "switchMethod": "wallet_switchEthereumChain",
+    "addFallback": "wallet_addEthereumChain when the wallet reports 4902/unknown chain",
+    "returnToTask": "Pages link to /get-started?next=<path>; the guide links back to the original path.",
+    "wrongNetworkBehaviour": "State is shown with a Switch action; writes are blocked; no silent switch."
+  },
+  "states": ["disconnected", "connecting", "connected", "wrong-network", "error (rejected / unavailable / failed switch)"],
+  "demoSeparation": "The DEMO scenario selector is a separate control. Selecting Visitor/Holder/Creator/Recipient/Operator/recovery/data-failure never connects a wallet, signs or spends.",
+  "notEnabled": {
+    "walletConnect": "Requires an operator project ID. Not configured.",
+    "coinbaseSmartWalletSdk": "Not installed.",
+    "serverSessions": "No authenticated session; operator mutations need OPERATOR_TOKEN header."
+  },
+  "signing": {
+    "liveWrites": false,
+    "reason": "No verified deployment, approved Config or reviewed transaction plan. The trade panel labels its fill as DEMO and never asks the wallet to sign.",
+    "whenEnabled": "Quote → review → approval (if required) → signature → submitted → confirming → reconciled from receipt; journal before submit, hash stored immediately."
+  },
+  "testCases": [
+    { "case": "No wallet installed", "expected": "Clear message and DEMO path remains usable", "status": "covered-by-code" },
+    { "case": "User rejects account request", "expected": "Error state, nothing sent", "status": "covered-by-code" },
+    { "case": "Wallet on another chain", "expected": "Wrong-network state + switch; writes blocked", "status": "covered-by-code" },
+    { "case": "Chain not added to wallet", "expected": "wallet_addEthereumChain fallback, then re-read chainId", "status": "covered-by-code" },
+    { "case": "Account switch / disconnect", "expected": "Header and account pages reflect the new account; no stale private data", "status": "covered-by-code" },
+    { "case": "Live signature", "expected": "Reviewed plan only", "status": "blocked", "note": "No deployment to sign against." }
+  ],
+  "executionNote": "Browser interaction was not exercised: the authoring sandbox cannot run Next.js or a browser. Typed implementation only."
+}

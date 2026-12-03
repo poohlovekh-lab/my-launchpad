@@ -1,0 +1,1487 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "sdk": "0.3.9",
+  "math": "0.3.0",
+  "chainId": 91342,
+  "generation": "auto-route",
+  "sourceCommit": "0f3a73158fa5d86ed9f24ae1b2320e351e0e91e6",
+  "manifestSha256": "53a7c8301bb4277b46fc9e68f8aed53ce25a07cf3450b1555be7eb3bc9edc409",
+  "declaredCommandCount": 203,
+  "listedCommandCount": 203,
+  "allowedStatuses": [
+    "implemented-and-tested",
+    "implemented-not-live-verified",
+    "blocked-by-deployment",
+    "blocked-by-configuration",
+    "reference-only"
+  ],
+  "tally": {
+    "implemented-and-tested": 0,
+    "implemented-not-live-verified": 0,
+    "blocked-by-deployment": 0,
+    "blocked-by-configuration": 0,
+    "reference-only": 203
+  },
+  "summary": "All 203 commands are inventoried and explorable in /terminal, and are reference-only: this build contains no live SDK call path. UI surfaces, typed adapters and gating exist; execution does not.",
+  "uiSurfacesImplemented": [
+    {
+      "surface": "/",
+      "what": "discovery feed, featured strip, market summary, search/filter/sort/table/grid"
+    },
+    {
+      "surface": "/terminal",
+      "what": "three lifecycle columns, bounded refresh/pause, 203-command explorer with manifest-level dry run"
+    },
+    {
+      "surface": "/launch/[chainId]/[token]",
+      "what": "chart, trades, holders, about/allocation, releases, buy/sell review flow (DEMO fill)"
+    },
+    {
+      "surface": "/create + /create/result/...",
+      "what": "wizard with real file upload, draft save/resume, blocked-Config revalidation, pending result"
+    },
+    {
+      "surface": "/portfolio, /activity, /creator, /revenue, /vesting, /liquidity, /earn",
+      "what": "account surfaces with coverage labels and disabled live actions"
+    },
+    {
+      "surface": "/operator",
+      "what": "readiness, config review, budget invariants, branding (auth-gated), deployment refusal"
+    },
+    {
+      "surface": "/settings, /get-started, /help, /terms, /privacy, /watchlist, /rewards",
+      "what": "preferences, onboarding, support content, policies, local watchlist, not-configured rewards"
+    }
+  ],
+  "modules": [
+    {
+      "group": "quickstart",
+      "title": "Connection and launch lifecycle",
+      "routeSurface": "/create, /launch/[chainId]/[token]",
+      "role": "Anyone for reads; connected creator/trader for writes",
+      "availability": "Core flow; verify the selected deployment and Config before signing",
+      "commandCount": 5,
+      "commands": [
+        {
+          "command": "quickstart:verify",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/quickstart/verify-deployment.ts.txt"
+        },
+        {
+          "command": "quickstart:aggregation",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/quickstart/check-aggregation.ts.txt"
+        },
+        {
+          "command": "quickstart:configs",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/quickstart/list-configs.ts.txt"
+        },
+        {
+          "command": "quickstart:create-launch",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/quickstart/create-launch.ts.txt"
+        },
+        {
+          "command": "quickstart:swap",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/quickstart/safe-swap.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "launch",
+      "title": "Launch policy, creation and graduation",
+      "routeSurface": "/operator, /create, /creator",
+      "role": "Config owner, creator, partner or permitted migration caller, per operation",
+      "availability": "Core flow; economic policy and role-specific actions require explicit review",
+      "commandCount": 24,
+      "commands": [
+        {
+          "command": "launch:get-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/get-config.ts.txt"
+        },
+        {
+          "command": "launch:create-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/create-config.ts.txt"
+        },
+        {
+          "command": "launch:quick-create",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/quick-create.ts.txt"
+        },
+        {
+          "command": "launch:create-launch",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/create-launch.ts.txt"
+        },
+        {
+          "command": "launch:claim-fees",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/claim-fees.ts.txt"
+        },
+        {
+          "command": "launch:graduate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/final-fill-and-graduate.ts.txt"
+        },
+        {
+          "command": "launch:preview-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/preview-config.ts.txt"
+        },
+        {
+          "command": "launch:quote",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/quote-curve.ts.txt"
+        },
+        {
+          "command": "launch:fee-sharing",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/fee-sharing.ts.txt"
+        },
+        {
+          "command": "launch:migration-positions",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/migration-positions.ts.txt"
+        },
+        {
+          "command": "launch:team-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/team/config.ts.txt"
+        },
+        {
+          "command": "launch:funding",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/funding.ts.txt"
+        },
+        {
+          "command": "launch:claim-surplus",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/claim-surplus.ts.txt"
+        },
+        {
+          "command": "launch:withdraw-leftover",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/withdraw-leftover.ts.txt"
+        },
+        {
+          "command": "launch:claim-partner-creation-fee",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/claim-partner-creation-fee.ts.txt"
+        },
+        {
+          "command": "launch:config-json",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/config-json.ts.txt"
+        },
+        {
+          "command": "launch:migrate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/migrate.ts.txt"
+        },
+        {
+          "command": "launch:author-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/author-config.ts.txt"
+        },
+        {
+          "command": "launch:config-enabled",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/config-enabled.ts.txt"
+        },
+        {
+          "command": "launch:creator-metadata",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/creator-metadata.ts.txt"
+        },
+        {
+          "command": "launch:transfer-creator",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/transfer-creator.ts.txt"
+        },
+        {
+          "command": "launch:create-config-and-first-buy",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/team/create-config-and-first-buy.ts.txt"
+        },
+        {
+          "command": "launch:create-config-and-pool-with-first-buy",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/team/create-config-and-pool-with-first-buy.ts.txt"
+        },
+        {
+          "command": "launch:fee-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/launch/team/fee-config.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "vesting",
+      "title": "Verified launch and standalone vesting",
+      "routeSurface": "/vesting, /create",
+      "role": "Funding wallet for create; actual recipient for claim",
+      "availability": "Core flow; supported token policy and actual lock profile required",
+      "commandCount": 5,
+      "commands": [
+        {
+          "command": "launch:vesting-config",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vesting/launch-config.ts.txt"
+        },
+        {
+          "command": "launch:vesting-from-graduation",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vesting/from-graduation.ts.txt"
+        },
+        {
+          "command": "token-lock:inspect",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vesting/inspect.ts.txt"
+        },
+        {
+          "command": "token-lock:create",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vesting/create.ts.txt"
+        },
+        {
+          "command": "token-lock:claim-verified",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vesting/claim.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "token-lock",
+      "title": "Legacy token-lock claim reference",
+      "routeSurface": "/vesting",
+      "role": "Lock-authorized caller",
+      "availability": "Prefer token-lock:claim-verified for new integration; legacy path requires its own runtime pin",
+      "commandCount": 1,
+      "commands": [
+        {
+          "command": "token-lock:claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/token-lock/claim.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "fees",
+      "title": "FeeVault delegation and batch claims",
+      "routeSurface": "/revenue, /operator",
+      "role": "Fee owner or explicitly authorized delegate/operator",
+      "availability": "Verify each source, claimant and payout; delegation is not principal ownership",
+      "commandCount": 5,
+      "commands": [
+        {
+          "command": "fees:verify-claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/fees/verify-claim.ts.txt"
+        },
+        {
+          "command": "fees:delegate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/fees/delegate.ts.txt"
+        },
+        {
+          "command": "fees:claim-delegated",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/fees/claim-delegated.ts.txt"
+        },
+        {
+          "command": "fees:batch-claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/fees/batch-claim.ts.txt"
+        },
+        {
+          "command": "fees:operator-batch-claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/fees/operator-batch-claim.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "dfs",
+      "title": "Team revenue distribution",
+      "routeSurface": "/revenue, /operator",
+      "role": "Distribution owner/source authority and beneficiaries",
+      "availability": "Optional; verified deployment, funded source and source-specific authority required",
+      "commandCount": 11,
+      "commands": [
+        {
+          "command": "dfs:state",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/state.ts.txt"
+        },
+        {
+          "command": "dfs:fund",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/fund.ts.txt"
+        },
+        {
+          "command": "dfs:claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/claim.ts.txt"
+        },
+        {
+          "command": "dfs:fund-fee-vault",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/fund-fee-vault.ts.txt"
+        },
+        {
+          "command": "dfs:delegated-funding-preflight",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/delegated-funding-preflight.ts.txt"
+        },
+        {
+          "command": "dfs:create",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/create.ts.txt"
+        },
+        {
+          "command": "dfs:create-json",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/create-json.ts.txt"
+        },
+        {
+          "command": "dfs:source",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/source.ts.txt"
+        },
+        {
+          "command": "dfs:fund-source",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/fund-source.ts.txt"
+        },
+        {
+          "command": "dfs:position-permission",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/position-permission.ts.txt"
+        },
+        {
+          "command": "dfs:register-source-token",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/dfs/register-source-token.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "revenue",
+      "title": "Referral and LP revenue inspection",
+      "routeSurface": "/revenue",
+      "role": "Source-specific fee/referral beneficiary",
+      "availability": "Optional; source and accrual must exist; no guaranteed income",
+      "commandCount": 2,
+      "commands": [
+        {
+          "command": "revenue:almm-referral",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/revenue/almm-referral.ts.txt"
+        },
+        {
+          "command": "revenue:arl-revenue",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/revenue/arl-revenue.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "arl",
+      "title": "ARL trading and liquidity",
+      "routeSurface": "/liquidity, /portfolio, /launch/[chainId]/[token]",
+      "role": "Trader, position owner or permitted fee delegate",
+      "availability": "Select the exact graduated pool and manager model; advanced actions are capability-gated",
+      "commandCount": 38,
+      "commands": [
+        {
+          "command": "arl:claim-position-fee",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/claim-position-fee.ts.txt"
+        },
+        {
+          "command": "arl:fee-delegate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/fee-delegate.ts.txt"
+        },
+        {
+          "command": "arl:swap-native",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/swap-native.ts.txt"
+        },
+        {
+          "command": "arl:swap-with-permit",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/swap-with-permit.ts.txt"
+        },
+        {
+          "command": "swap:safe",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/safe-swap.ts.txt"
+        },
+        {
+          "command": "arl:plan-seed",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/plan-band-pool-seed.ts.txt"
+        },
+        {
+          "command": "arl:create-pool",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/create-pool.ts.txt"
+        },
+        {
+          "command": "arl:create-compounding-pool",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/create-compounding-pool.ts.txt"
+        },
+        {
+          "command": "arl:get-user-positions",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/get-user-positions.ts.txt"
+        },
+        {
+          "command": "arl:lock-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/lock-position.ts.txt"
+        },
+        {
+          "command": "arl:add-liquidity-and-lock",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/add-liquidity-and-lock.ts.txt"
+        },
+        {
+          "command": "arl:split-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/split-position.ts.txt"
+        },
+        {
+          "command": "arl:add-compounding-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/add-compounding-liquidity.ts.txt"
+        },
+        {
+          "command": "arl:remove-compounding-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/remove-compounding-liquidity.ts.txt"
+        },
+        {
+          "command": "arl:claim-compounding-fees",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/claim-compounding-fees.ts.txt"
+        },
+        {
+          "command": "arl:merge-positions",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/merge-positions.ts.txt"
+        },
+        {
+          "command": "arl:refresh-vesting",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/refresh-vesting.ts.txt"
+        },
+        {
+          "command": "arl:claim-position-reward",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/claim-position-reward.ts.txt"
+        },
+        {
+          "command": "arl:add-to-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/add-to-position.ts.txt"
+        },
+        {
+          "command": "arl:remove-position-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/remove-position-liquidity.ts.txt"
+        },
+        {
+          "command": "arl:remove-all-position-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/remove-all-position-liquidity.ts.txt"
+        },
+        {
+          "command": "arl:swap-exact-output",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/swap-exact-output.ts.txt"
+        },
+        {
+          "command": "arl:vest-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/vest-position.ts.txt"
+        },
+        {
+          "command": "arl:create-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/create-position.ts.txt"
+        },
+        {
+          "command": "arl:partial-swap",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/partial-swap.ts.txt"
+        },
+        {
+          "command": "arl:zap-in",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/zap-in.ts.txt"
+        },
+        {
+          "command": "arl:resolve-added-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/resolve-added-position.ts.txt"
+        },
+        {
+          "command": "arl:add-to-direct-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/add-to-direct-position.ts.txt"
+        },
+        {
+          "command": "arl:claim-compounding-reward",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/claim-compounding-reward.ts.txt"
+        },
+        {
+          "command": "arl:split-direct-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/split-direct-position.ts.txt"
+        },
+        {
+          "command": "arl:close-direct-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/close-direct-position.ts.txt"
+        },
+        {
+          "command": "arl:merge-compounding-positions",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/merge-compounding-positions.ts.txt"
+        },
+        {
+          "command": "arl:lock-compounding-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/lock-compounding-position.ts.txt"
+        },
+        {
+          "command": "arl:wrap-direct-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/wrap-direct-position.ts.txt"
+        },
+        {
+          "command": "arl:prepare-single-side-pool",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/prepare-single-side-pool.ts.txt"
+        },
+        {
+          "command": "arl:add-direct-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/add-direct-liquidity.ts.txt"
+        },
+        {
+          "command": "arl:remove-direct-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/remove-direct-liquidity.ts.txt"
+        },
+        {
+          "command": "arl:claim-all-position-fees",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl/claim-all-position-fees.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "almm",
+      "title": "ALMM bins, positions and rewards",
+      "routeSurface": "/liquidity, /portfolio",
+      "role": "Trader, LP, reward authority or permitted delegate",
+      "availability": "Optional; verify factory/preset/manager and per-operation readiness",
+      "commandCount": 25,
+      "commands": [
+        {
+          "command": "almm:active-bin",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/active-bin.ts.txt"
+        },
+        {
+          "command": "almm:quote-swap",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/quote-swap.ts.txt"
+        },
+        {
+          "command": "almm:swap",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/swap.ts.txt"
+        },
+        {
+          "command": "almm:create-pool",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-pool.ts.txt"
+        },
+        {
+          "command": "almm:get-positions",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/get-positions.ts.txt"
+        },
+        {
+          "command": "almm:zap-in",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/zap-in.ts.txt"
+        },
+        {
+          "command": "almm:zap-out",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/zap-out.ts.txt"
+        },
+        {
+          "command": "almm:create-limit-order",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-limit-order.ts.txt"
+        },
+        {
+          "command": "almm:close-limit-order",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/close-limit-order.ts.txt"
+        },
+        {
+          "command": "almm:create-reward",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-reward.ts.txt"
+        },
+        {
+          "command": "almm:claim-reward",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/claim-reward.ts.txt"
+        },
+        {
+          "command": "almm:create-position:balanced",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-position/balanced.ts.txt"
+        },
+        {
+          "command": "almm:create-position:imbalanced",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-position/imbalanced.ts.txt"
+        },
+        {
+          "command": "almm:create-position:one-sided",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-position/one-sided.ts.txt"
+        },
+        {
+          "command": "almm:add-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/add-liquidity.ts.txt"
+        },
+        {
+          "command": "almm:seed-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/seed-liquidity.ts.txt"
+        },
+        {
+          "command": "almm:create-extended-positions",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/create-extended-positions.ts.txt"
+        },
+        {
+          "command": "almm:remove-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/remove-liquidity.ts.txt"
+        },
+        {
+          "command": "almm:close-empty-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/close-empty-position.ts.txt"
+        },
+        {
+          "command": "almm:claim-position-fees",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/claim-position-fees.ts.txt"
+        },
+        {
+          "command": "almm:position-delegate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/position-delegate.ts.txt"
+        },
+        {
+          "command": "almm:swap-exact-output",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/swap-exact-output.ts.txt"
+        },
+        {
+          "command": "almm:claim-referral",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/claim-referral.ts.txt"
+        },
+        {
+          "command": "almm:claim-all-position-fees",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/claim-all-position-fees.ts.txt"
+        },
+        {
+          "command": "almm:rebalance",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/almm/rebalance-position.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "arl-v5",
+      "title": "ARL v5 position inspection",
+      "routeSurface": "/liquidity, /operator",
+      "role": "Read-only viewer",
+      "availability": "Inspection example only; does not qualify a new write path",
+      "commandCount": 1,
+      "commands": [
+        {
+          "command": "arl-v5:inspect",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/arl-v5/inspect.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "vault",
+      "title": "Vault and Genesis lifecycle",
+      "routeSurface": "/earn/vaults",
+      "role": "Depositor, escrow owner or permitted withdrawal processor",
+      "availability": "Optional; distinguish immediate redemption from asynchronous withdrawal and role-gated processing",
+      "commandCount": 14,
+      "commands": [
+        {
+          "command": "vault:create",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/create-yield-vault.ts.txt"
+        },
+        {
+          "command": "vault:deposit",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/deposit.ts.txt"
+        },
+        {
+          "command": "vault:genesis",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/create-genesis-vault.ts.txt"
+        },
+        {
+          "command": "vault:genesis-deposit",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/deposit-genesis.ts.txt"
+        },
+        {
+          "command": "vault:redeem",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/redeem.ts.txt"
+        },
+        {
+          "command": "vault:request-redeem",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/request-redeem.ts.txt"
+        },
+        {
+          "command": "vault:cancel-withdrawal",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/cancel-withdrawal.ts.txt"
+        },
+        {
+          "command": "vault:process-withdrawal",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/process-withdrawal.ts.txt"
+        },
+        {
+          "command": "vault:lower-withdrawal-minimum",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/lower-withdrawal-minimum.ts.txt"
+        },
+        {
+          "command": "vault:genesis-withdraw",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/genesis-withdraw.ts.txt"
+        },
+        {
+          "command": "vault:genesis-claim-base",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/genesis-claim-base.ts.txt"
+        },
+        {
+          "command": "vault:genesis-refund",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/genesis-refund.ts.txt"
+        },
+        {
+          "command": "vault:genesis-early-refund",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/genesis-early-refund.ts.txt"
+        },
+        {
+          "command": "vault:genesis-close-escrow",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/vault/genesis-close-escrow.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "staking",
+      "title": "Staking and cooldown withdrawals",
+      "routeSurface": "/earn/staking",
+      "role": "Staker or applicable candidate/authority",
+      "availability": "Optional; verify version, candidate requirements, reward asset and cooldown",
+      "commandCount": 10,
+      "commands": [
+        {
+          "command": "staking:stake",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/stake.ts.txt"
+        },
+        {
+          "command": "staking:claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/claim.ts.txt"
+        },
+        {
+          "command": "staking:request-unstake",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/request-unstake.ts.txt"
+        },
+        {
+          "command": "staking:cancel-unstake",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/cancel-unstake.ts.txt"
+        },
+        {
+          "command": "staking:withdraw-unstake",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/withdraw-unstake.ts.txt"
+        },
+        {
+          "command": "staking:stake-v2",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/stake-v2.ts.txt"
+        },
+        {
+          "command": "staking:claim-v2",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/claim-v2.ts.txt"
+        },
+        {
+          "command": "staking:request-unstake-v2",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/request-unstake-v2.ts.txt"
+        },
+        {
+          "command": "staking:cancel-unstake-v2",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/cancel-unstake-v2.ts.txt"
+        },
+        {
+          "command": "staking:withdraw-unstake-v2",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/staking/withdraw-unstake-v2.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "presale",
+      "title": "Presale participation",
+      "routeSurface": "/earn/presales",
+      "role": "Participant and escrow owner",
+      "availability": "Optional; existing supported presale, phase and allocation required",
+      "commandCount": 4,
+      "commands": [
+        {
+          "command": "presale:create-escrow",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/presale/create-escrow.ts.txt"
+        },
+        {
+          "command": "presale:deposit",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/presale/deposit.ts.txt"
+        },
+        {
+          "command": "presale:withdraw",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/presale/withdraw.ts.txt"
+        },
+        {
+          "command": "presale:claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/presale/claim.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "merkle",
+      "title": "Merkle distribution claims",
+      "routeSurface": "/earn/airdrop",
+      "role": "Eligible allocation recipient",
+      "availability": "Optional; valid distribution, proof, vesting and claim eligibility required",
+      "commandCount": 2,
+      "commands": [
+        {
+          "command": "merkle:claim-locked",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/merkle/claim-locked.ts.txt"
+        },
+        {
+          "command": "merkle:claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/merkle/claim.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "portable",
+      "title": "Portable launch integrations",
+      "routeSurface": "/operator, /create",
+      "role": "Deployment-specific creator, payer or source claimant",
+      "availability": "Optional; explicit supported profile/adapter, no automatic takeover of existing fork assets",
+      "commandCount": 7,
+      "commands": [
+        {
+          "command": "portable:curve",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/plan-curve.ts.txt"
+        },
+        {
+          "command": "portable:discover-pool",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/discover-pool.ts.txt"
+        },
+        {
+          "command": "portable:gas-budget",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/plan-gas-budget.ts.txt"
+        },
+        {
+          "command": "portable:claim-source",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/claim-source.ts.txt"
+        },
+        {
+          "command": "portable:curve-exact-output",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/curve-exact-output.ts.txt"
+        },
+        {
+          "command": "portable:atomic-first-buy",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/atomic-first-buy.ts.txt"
+        },
+        {
+          "command": "portable:existing-config-first-buy",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/portable/existing-config-first-buy.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "partner",
+      "title": "External partner integration",
+      "routeSurface": "/operator, /revenue",
+      "role": "Actual source controller, beneficiary or explicitly authorized holder",
+      "availability": "Explicit reviewed profile required. Conforming instances of an enabled standard register with holder consent and the real delay, without per-partner platform approval. New implementations, legacy deployment approvals, rights changes and recovery retain their specified review and authority.",
+      "commandCount": 20,
+      "commands": [
+        {
+          "command": "partner:catalog",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/catalog.ts.txt"
+        },
+        {
+          "command": "partner:onboarding",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/onboarding-preview.ts.txt"
+        },
+        {
+          "command": "partner:quote",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/quote.ts.txt"
+        },
+        {
+          "command": "partner:claims",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/claims.ts.txt"
+        },
+        {
+          "command": "partner:reconcile",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/reconcile.ts.txt"
+        },
+        {
+          "command": "partner:graduation-state",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/graduation-state.ts.txt"
+        },
+        {
+          "command": "partner:pool-state",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/pool-state.ts.txt"
+        },
+        {
+          "command": "partner:standards",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/standards.ts.txt"
+        },
+        {
+          "command": "partner:diagnose-standard",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/diagnose.ts.txt"
+        },
+        {
+          "command": "partner:deploy-module",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/deploy.ts.txt"
+        },
+        {
+          "command": "partner:register",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/register.ts.txt"
+        },
+        {
+          "command": "partner:activate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/activate.ts.txt"
+        },
+        {
+          "command": "partner:cancel-registration",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/cancel.ts.txt"
+        },
+        {
+          "command": "partner:reconcile-registration",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/reconcile.ts.txt"
+        },
+        {
+          "command": "partner:create-test-source",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/test-source.ts.txt"
+        },
+        {
+          "command": "partner:configure-test-source",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/configuration.ts.txt"
+        },
+        {
+          "command": "partner:create-test-assets",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/test-assets.ts.txt"
+        },
+        {
+          "command": "partner:quote-module",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/trade.ts.txt"
+        },
+        {
+          "command": "partner:prepare-module-claim",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/claim.ts.txt"
+        },
+        {
+          "command": "partner:verify-module-deployment",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/partner/self-service/deployment-pin.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "stablecoin",
+      "title": "Stablecoin liquidity operations",
+      "routeSurface": "/liquidity, /operator",
+      "role": "LP, asset-policy authority or fee delegate per operation",
+      "availability": "Optional; issuer assets and the opt-in unified extension require a reviewed manifest/profile",
+      "commandCount": 22,
+      "commands": [
+        {
+          "command": "stablecoin:inspect",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/inspect-asset.ts.txt"
+        },
+        {
+          "command": "stablecoin:policy",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/read-token-policy.ts.txt"
+        },
+        {
+          "command": "stablecoin:plan-liquidity",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/plan-liquidity.ts.txt"
+        },
+        {
+          "command": "stablecoin:probe",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/probe-token.ts.txt"
+        },
+        {
+          "command": "stablecoin:arl:create",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/create-arl-pool.ts.txt"
+        },
+        {
+          "command": "stablecoin:almm:create",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/create-almm-pool.ts.txt"
+        },
+        {
+          "command": "stablecoin:almm:seed",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/seed-almm.ts.txt"
+        },
+        {
+          "command": "stablecoin:lp:add",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/add-liquidity.ts.txt"
+        },
+        {
+          "command": "stablecoin:lp:remove",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/remove-liquidity.ts.txt"
+        },
+        {
+          "command": "stablecoin:quote",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/quote.ts.txt"
+        },
+        {
+          "command": "stablecoin:swap",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/swap.ts.txt"
+        },
+        {
+          "command": "stablecoin:position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/position-state.ts.txt"
+        },
+        {
+          "command": "stablecoin:fee-delegate",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/fee-delegate.ts.txt"
+        },
+        {
+          "command": "stablecoin:claim-lp-fees",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/claim-lp-fees.ts.txt"
+        },
+        {
+          "command": "stablecoin:almm:close",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/close-almm-position.ts.txt"
+        },
+        {
+          "command": "stablecoin:risk",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/monitor-risk.ts.txt"
+        },
+        {
+          "command": "stablecoin:execute",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/execute.ts.txt"
+        },
+        {
+          "command": "stablecoin:reconcile",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/reconcile.ts.txt"
+        },
+        {
+          "command": "stablecoin:check-almm-preset",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/check-almm-preset.ts.txt"
+        },
+        {
+          "command": "stablecoin:create-almm-preset",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/create-almm-preset.ts.txt"
+        },
+        {
+          "command": "stablecoin:check-almm-position",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/check-almm-position.ts.txt"
+        },
+        {
+          "command": "stablecoin:almm:discover",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/stablecoin/discover-almm-pool.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "routing",
+      "title": "Routing policy and quotes",
+      "routeSurface": "/launch/[chainId]/[token], /operator",
+      "role": "Read-only viewer; execution requires separate verified path",
+      "availability": "Read support does not establish aggregation/native execution readiness",
+      "commandCount": 3,
+      "commands": [
+        {
+          "command": "routing:quote",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/routing/quote-exact-in.ts.txt"
+        },
+        {
+          "command": "routing:auto-route-status",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/routing/auto-route-status.ts.txt"
+        },
+        {
+          "command": "routing:policy",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/routing/policy.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "integrations",
+      "title": "External quote integration",
+      "routeSurface": "/launch/[chainId]/[token]",
+      "role": "Read-only integration client",
+      "availability": "Optional; qualify its quote source and execution adapter separately",
+      "commandCount": 1,
+      "commands": [
+        {
+          "command": "integration:quote",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/integrations/quote-calldata.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "venues",
+      "title": "Venue quote mathematics",
+      "routeSurface": "/operator",
+      "role": "Read-only developer/operator",
+      "availability": "Reference utility; math output is not an executable route or pool deployment proof",
+      "commandCount": 1,
+      "commands": [
+        {
+          "command": "venues:quote-math",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/venues/quote-math.ts.txt"
+        }
+      ]
+    },
+    {
+      "group": "agent",
+      "title": "Contract agent integration",
+      "routeSurface": "Partner-owned agent backend",
+      "role": "Read-only without signer; wallet owner authorizes execution",
+      "availability": "GIWA auto-route/concentrated profile; local wallet policy is not Ammora admission; new quote/callback policy still applies",
+      "commandCount": 2,
+      "commands": [
+        {
+          "command": "agent:tool",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/agent/cli.ts.txt"
+        },
+        {
+          "command": "agent:tools",
+          "status": "reference-only",
+          "reason": "Inventory entry only in this build. No SDK execution path is wired; there is no verified deployment, approved Config or role qualification.",
+          "sourceUrl": "https://docs.ammora.org/examples/source/src/agent/list-tools.ts.txt"
+        }
+      ]
+    }
+  ]
+}

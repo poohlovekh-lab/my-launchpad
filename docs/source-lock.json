@@ -1,0 +1,295 @@
+{
+  "generated_at": "2026-12-03T11:00:23+00:00",
+  "source_host": "docs.ammora.org",
+  "note": "Snapshot of Ammora official documentation and specs fetched verbatim. Hashes are SHA-256 of the saved bytes. Do not edit files under docs/sources/ manually.",
+  "count": 21,
+  "ok_count": 21,
+  "files": [
+    {
+      "url": "https://docs.ammora.org/llms.txt",
+      "path": "sources/llms.txt",
+      "fetched_at": "2026-12-03T11:00:13+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/llms.txt",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 23978,
+      "sha256": "132c03243b1a9a1d7b4b18c84afeae1a4f00cf936e40253d8a5fc41fc188bbd1",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/permissions.md",
+      "path": "sources/ai/permissions.md",
+      "fetched_at": "2026-12-03T11:00:14+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/permissions.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 10670,
+      "sha256": "88b52a81f36c9e00fde7b99ee3e8b9def56136ebcc74fd92d57dd447f135ccba",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/build-launchpad.md",
+      "path": "sources/ai/build-launchpad.md",
+      "fetched_at": "2026-12-03T11:00:14+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/build-launchpad.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 190630,
+      "sha256": "f05942ced965818adbbea77c5b224cd0a1efb7c5376d926b3c450a3abc82a658",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-pages.json",
+      "path": "sources/ai/launchpad-pages.json",
+      "fetched_at": "2026-12-03T11:00:15+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-pages.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 21653,
+      "sha256": "5e3aef35b87bd08c97de8300e8f0d030acaea0d3a9f21d33dbf4e977e73dc2c2",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-pages.md",
+      "path": "sources/ai/launchpad-pages.md",
+      "fetched_at": "2026-12-03T11:00:15+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-pages.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 14380,
+      "sha256": "d71d18a70ce4a8f8d1afa05f5a300d0d2b57d32f54f2619e493f57063b78dbc7",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-screens.json",
+      "path": "sources/ai/launchpad-screens.json",
+      "fetched_at": "2026-12-03T11:00:16+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-screens.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 45668,
+      "sha256": "b77a2b2189f2a4f3514628b7635e8c7545b991f2b6682093066a222975780236",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-screens.md",
+      "path": "sources/ai/launchpad-screens.md",
+      "fetched_at": "2026-12-03T11:00:16+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-screens.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 46814,
+      "sha256": "a53b3977f1c85881dd2ee7aec16829b620b8bf55c231e930b2c95d191fedb59b",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-charts.json",
+      "path": "sources/ai/launchpad-charts.json",
+      "fetched_at": "2026-12-03T11:00:17+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-charts.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 9305,
+      "sha256": "5496653f012159cc0c35daf40d5b71e47d9cb099c27ff309ce76686e63fc620c",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-charts.md",
+      "path": "sources/ai/launchpad-charts.md",
+      "fetched_at": "2026-12-03T11:00:17+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-charts.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 8036,
+      "sha256": "cc9660152a2b1e48101199df1d9d85d5eb6bd38ecd8d3db61e7b3f812b77ef28",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-storage.json",
+      "path": "sources/ai/launchpad-storage.json",
+      "fetched_at": "2026-12-03T11:00:18+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-storage.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 11527,
+      "sha256": "532de55dba1ee4b3779c6e343888159eb95c0ec7f310e6c0d38d2f70f6dd2266",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-storage.md",
+      "path": "sources/ai/launchpad-storage.md",
+      "fetched_at": "2026-12-03T11:00:18+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-storage.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 10053,
+      "sha256": "8a1180e6bd824a370c493f71fa5296df3d6f0044539df8e9eec293d8a67925eb",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-graduation.json",
+      "path": "sources/ai/launchpad-graduation.json",
+      "fetched_at": "2026-12-03T11:00:19+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-graduation.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 8198,
+      "sha256": "a4103d8e2f3b8f68eb1f9766c373494ff12d2330591c72580d21dfc20873a620",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-graduation.md",
+      "path": "sources/ai/launchpad-graduation.md",
+      "fetched_at": "2026-12-03T11:00:19+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-graduation.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 13830,
+      "sha256": "9b6bcdded0ff71a2d524262290030d3790455d06149617485d60bbc365155937",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-capabilities.json",
+      "path": "sources/ai/launchpad-capabilities.json",
+      "fetched_at": "2026-12-03T11:00:20+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-capabilities.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 94288,
+      "sha256": "721fe568e047f0ab4635b7db68c97871f97211ecb877bfbd44dc0f4c3a074f40",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad-capabilities.md",
+      "path": "sources/ai/launchpad-capabilities.md",
+      "fetched_at": "2026-12-03T11:00:20+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad-capabilities.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 41909,
+      "sha256": "916135118495035aee98526f84b4fb7bd2e3190a11181adbc68179c54301d5c1",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/examples/manifest.json",
+      "path": "sources/examples/manifest.json",
+      "fetched_at": "2026-12-03T11:00:21+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/examples/manifest.json",
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 107830,
+      "sha256": "0392654c1abccb66d3d25e0f7db3283b57a0e6b5befd4c82f69cd52cde2d3615",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/sdk-quickstart.md",
+      "path": "sources/ai/sdk-quickstart.md",
+      "fetched_at": "2026-12-03T11:00:21+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/sdk-quickstart.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 6270,
+      "sha256": "fe59ff7379a25626bc83a1aee146fe1816f75b98ce5cba2c389d38945393424e",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/launchpad.md",
+      "path": "sources/ai/launchpad.md",
+      "fetched_at": "2026-12-03T11:00:22+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/launchpad.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 54037,
+      "sha256": "aa279d624cc3950e004dd13782b64c5150903a9b6b02fdb88d18c83073b1bd57",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/fee-sharing.md",
+      "path": "sources/ai/fee-sharing.md",
+      "fetched_at": "2026-12-03T11:00:22+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/fee-sharing.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 19355,
+      "sha256": "40e8f10ceedb6b67b0028ab5b0e90af885223f20b43e9ae8d99f552eb24a7ded",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/vesting.md",
+      "path": "sources/ai/vesting.md",
+      "fetched_at": "2026-12-03T11:00:22+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/vesting.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 12232,
+      "sha256": "e6652993161bc85ba1e44590627cd15ca3f5204c79df23892e83adcb0508ab12",
+      "ok": true
+    },
+    {
+      "url": "https://docs.ammora.org/ai/example-setup.md",
+      "path": "sources/ai/example-setup.md",
+      "fetched_at": "2026-12-03T11:00:23+00:00",
+      "http_status": 200,
+      "final_url": "https://docs.ammora.org/ai/example-setup.md",
+      "content_type": "text/markdown; charset=utf-8",
+      "bytes": 5540,
+      "sha256": "f96cbd898f99b6fa9c8c90f461412115f9d5cf3caadb33c0626587fbc789a6be",
+      "ok": true
+    }
+  ],
+  "supplementary": {
+    "note": "Additional references named by the official build prompt (launchpad/start-local.mjs, launchpad/README.md, demos/launchpad.html). Not part of the 21-item primary list.",
+    "files": [
+      {
+        "url": "https://docs.ammora.org/launchpad/start-local.mjs",
+        "path": "sources/launchpad/start-local.mjs",
+        "fetched_at": "2026-12-03T11:01:00+00:00",
+        "http_status": 200,
+        "final_url": "https://docs.ammora.org/launchpad/start-local.mjs",
+        "content_type": "application/javascript; charset=utf-8",
+        "bytes": 7236,
+        "sha256": "f9325a63ce9bd11426779817da05e4fe87a187f84c8e6a1319dddb639e96b93b",
+        "ok": true
+      },
+      {
+        "url": "https://docs.ammora.org/launchpad/README.md",
+        "path": "sources/launchpad/README.md",
+        "fetched_at": "2026-12-03T11:01:01+00:00",
+        "http_status": 200,
+        "final_url": "https://docs.ammora.org/launchpad/README.md",
+        "content_type": "text/markdown; charset=utf-8",
+        "bytes": 5430,
+        "sha256": "adc531c7fb9fa06ffd3410756bf4b19e3492858a33fc8f2fe0a5ce3667fdd778",
+        "ok": true
+      },
+      {
+        "url": "https://docs.ammora.org/demos/launchpad.html",
+        "path": "sources/demos/launchpad.html",
+        "fetched_at": "2026-12-03T11:01:01+00:00",
+        "http_status": 200,
+        "final_url": "https://docs.ammora.org/demos/launchpad.html",
+        "content_type": "text/html; charset=utf-8",
+        "bytes": 13165,
+        "sha256": "50e6d70c85dfdba0990d4fd03ecd3e7835f6e0fb6d2f09cb3381feed37d15334",
+        "ok": true
+      }
+    ]
+  },
+  "pins": {
+    "sdk": "0.3.9",
+    "math": "0.3.0",
+    "chainId": 91342,
+    "chain": "GIWA Sepolia",
+    "generation": "auto-route",
+    "node": "24 (launchpad.md also allows 22)",
+    "examplesRepository": "https://github.com/AmmoraLabs/ammora-examples",
+    "examplesSourceCommit": "0f3a73158fa5d86ed9f24ae1b2320e351e0e91e6",
+    "examplesManifestSha256": "53a7c8301bb4277b46fc9e68f8aed53ce25a07cf3450b1555be7eb3bc9edc409",
+    "exampleCommands": 203,
+    "exampleGuides": 42,
+    "exampleFiles": 373,
+    "pages": 27,
+    "journeys": 12,
+    "capabilityModules": 21
+  }
+}

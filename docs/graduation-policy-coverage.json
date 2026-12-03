@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "sourceReviewDate": "2026-11-17",
+  "status": "Recommended target implemented in UI, planner gating and bigint validators; no on-chain Config exists and no live raise was performed.",
+  "defaultProfile": {
+    "id": "standard-6-5-weth",
+    "label": "Standard target — 6.5 WETH",
+    "quoteSymbol": "WETH",
+    "quoteDecimals": 18,
+    "targetHuman": "6.5",
+    "migrationQuoteThresholdRaw": "6500000000000000000",
+    "metric": "net quote reserve on the curve",
+    "registeredConfigId": null,
+    "recommended": true,
+    "codeReference": "src/config/graduation.ts#GRADUATION_PROFILE"
+  },
+  "approvedVersusProposed": {
+    "approvedByOwner": "6.5 WETH as the recommended default graduation target only.",
+    "notSelectedByThatApproval": [
+      "Config ID",
+      "configHash",
+      "fee recipients",
+      "fee split",
+      "supply allocation",
+      "LP lock ratio",
+      "mainnet deployment"
+    ],
+    "proposedConfigIdentity": null,
+    "consequence": "Live Create is unavailable while DEMO Create stays usable and labelled.",
+    "enforcedAt": [
+      "src/components/create/create-wizard.tsx (wizard review, blocked-Config revalidation)",
+      "src/lib/graduation.ts#checkBlockedConfig",
+      "src/config/graduation.ts#POLICY_INPUTS_REQUIRED"
+    ]
+  },
+  "blockedConfigs": [
+    {
+      "chainId": 91342,
+      "registry": "0x6d043014972b87406C4757a5f2d655A24e0b0aF9",
+      "configId": "6",
+      "configHash": "0x6048908774397e0691bb0e19f72dabb790eb0d892d6081d3622b39e7f738e667",
+      "status": "blocked-for-new-launches",
+      "reason": "Full curve sells total supply without reserving derived graduation base; zero-threshold supply validation misses the nonzero destination requirement.",
+      "evidenceBlock": "41665456",
+      "evidenceCurve": "0x5DBf2731BF5F62Db48fF01f71c1cec87A6D49384",
+      "enforcement": "checkBlockedConfig matches chain + registry + configId + configHash exactly; the Create wizard disables Continue and Create DEMO launch when the identity matches. Config #10 is not substituted, and #4/#5 are not quick defaults."
+    }
+  ],
+  "testProfiles": {
+    "hiddenFromRecommendedPath": true,
+    "presets": [
+      {
+        "id": "test-0-0005-weth",
+        "raw": "500000000000000"
+      },
+      {
+        "id": "test-0-05-weth",
+        "raw": "50000000000000000"
+      }
+    ],
+    "guard": "A below-target preset fails the recommended-profile comparison rather than being renamed Standard (usesStandardTarget compares the exact raw threshold)."
+  },
+  "supplyCurveBudget": {
+    "invariants": [
+      "totalSupply >= worstCaseCurveBaseSold + grossMigrationBaseRequired + lockedBaseTotal",
+      "postFeeMigrationQuote >= grossMigrationQuoteRequired",
+      "migrationBaseReserve >= grossMigrationBaseRequired + lockedBaseTotal",
+      "fullCurveQuoteCapacity >= migrationQuoteThreshold when the threshold is nonzero",
+      "zero migrationBaseThreshold with a nonzero derived destination base is a violation"
+    ],
+    "implementation": "src/lib/graduation.ts#validateCurveBudget (bigint only, no floats)",
+    "ui": "/operator → Configs / fees → Curve & migration budget check (passing and failing presets)",
+    "illustrationUsedInUi": {
+      "label": "Illustrative DEMO plan — NOT an approved policy",
+      "totalSupplyRaw": "1000000000000000000000000000",
+      "worstCaseCurveBaseSoldRaw": "700000000000000000000000000",
+      "grossMigrationBaseRequiredRaw": "100000000000000000000000000",
+      "lockedBaseTotalRaw": "200000000000000000000000000",
+      "grossMigrationQuoteRequiredRaw": "5000000000000000000",
+      "postFeeMigrationQuoteRaw": "5500000000000000000",
+      "migrationBaseReserveRaw": "300000000000000000000000000",
+      "fullCurveQuoteCapacityRaw": "6600000000000000000",
+      "migrationQuoteThresholdRaw": "6500000000000000000",
+      "expectedResult": "pass"
+    },
+    "ownerInputsStillRequired": [
+      "Registered Config ID and configHash",
+      "Recipient addresses: migration partner, fee vault, creator fee recipient",
+      "Fee split and protocol/partner fee bps",
+      "Total supply and decimals; sale / locked / migration base allocations",
+      "Curve segments: start price, terminal price, per-segment quote capacity",
+      "Migration fee bps, destination model, range and liquidity",
+      "LP lock ratio and locked-base vesting schedule"
+    ],
+    "note": "These numbers are a fixture used to demonstrate the validator. They are not a proposal, not signed, and not derived from another launchpad's terms."
+  },
+  "progressSemantics": {
+    "metric": "quoteReserve vs the curve's own migrationQuoteThreshold",
+    "readyToMigrate": "V4 status 2",
+    "migrated": "V4 status 3 with a canonical pool recorded",
+    "never": "status >= 2 as Graduated; 100% progress as a completed pool",
+    "implementation": "src/lib/graduation.ts#phaseFromStatus / describeGraduation",
+    "legacyCurve": "Sable Type (SBLE) in the DEMO feed keeps its own 0.05 WETH target and is never relabelled 6.5 WETH."
+  },
+  "testCases": [
+    {
+      "id": "G1",
+      "case": "Default 6.5 WETH in UI and raw conversion",
+      "expected": "UI shows '6.5 WETH' and raw 6500000000000000000; helpers parse to the same bigint",
+      "verifiedBy": "GRADUATION_PROFILE + formatWeth/tryParseAmount",
+      "executed": true,
+      "evidence": "npm run test:domain — 36/36 logic checks (bigint literals, phase semantics, blocked-Config matching, all five budget violations, legacy target preservation)"
+    },
+    {
+      "id": "G2",
+      "case": "Net reserve just below / at / above target",
+      "expected": "below → remaining > 0 curve phase; at → Ready to migrate (status 2) not graduated; above → still ready until status 3",
+      "verifiedBy": "describeGraduation + NMBC/PLAO fixtures",
+      "executed": true,
+      "evidence": "test:domain — phase semantics (status 2 = ready, 3 = graduated) and progress = reserve/threshold (9015 bps for NMBC). The three-point reserve walkthrough in the UI is not rendered."
+    },
+    {
+      "id": "G3",
+      "case": "Sell-side reserve changes",
+      "expected": "progress recomputed from quoteReserve only; no cumulative-volume substitution",
+      "verifiedBy": "progressForCurve",
+      "executed": true,
+      "evidence": "test:domain — progress and standard-target comparison derive only from quoteReserve vs the curve threshold; no volume substitution exists in code."
+    },
+    {
+      "id": "G4",
+      "case": "Unreachable / inconsistent curve",
+      "expected": "TARGET_UNREACHABLE violation when capacity < threshold",
+      "verifiedBy": "validateCurveBudget",
+      "executed": true,
+      "evidence": "npm run test:domain — 36/36 logic checks (bigint literals, phase semantics, blocked-Config matching, all five budget violations, legacy target preservation)"
+    },
+    {
+      "id": "G5",
+      "case": "Config / hash / quote mismatch",
+      "expected": "No Config is presented as the reviewed profile without exact chain+registry+configId+configHash and 18-decimal WETH match",
+      "verifiedBy": "checkBlockedConfig (negative path) + POLICY_INPUTS_REQUIRED",
+      "executed": true,
+      "evidence": "test:domain — blocked-Config matching is exact on chain+registry+configId+configHash (case-insensitive hash, another chain does not match). Full Config review flow is blocked by the missing registered identity."
+    },
+    {
+      "id": "G6",
+      "case": "Config #6 regression",
+      "expected": "Blocked even when enabled; Continue and Create disabled; operator setup action shown",
+      "verifiedBy": "checkBlockedConfig + create-wizard advanced revalidation",
+      "executed": true,
+      "evidence": "npm run test:domain — 36/36 logic checks (bigint literals, phase semantics, blocked-Config matching, all five budget violations, legacy target preservation)"
+    },
+    {
+      "id": "G7",
+      "case": "Zero-threshold missing migration inventory",
+      "expected": "ZERO_MIGRATION_BASE violation; page shows own-target policy, not a 6.5 WETH bar",
+      "verifiedBy": "validateCurveBudget + describeGraduation(target null)",
+      "executed": true,
+      "evidence": "npm run test:domain — 36/36 logic checks (bigint literals, phase semantics, blocked-Config matching, all five budget violations, legacy target preservation)"
+    },
+    {
+      "id": "G8",
+      "case": "Valid reserved-base policy",
+      "expected": "All invariants pass with reserved base and post-fee quote",
+      "verifiedBy": "validateCurveBudget (passing preset)",
+      "executed": true,
+      "evidence": "npm run test:domain — 36/36 logic checks (bigint literals, phase semantics, blocked-Config matching, all five budget violations, legacy target preservation)"
+    },
+    {
+      "id": "G9",
+      "case": "Migration fee and destination pool budgets",
+      "expected": "post-fee quote >= required and base reserve >= migration + locked",
+      "verifiedBy": "validateCurveBudget",
+      "executed": true,
+      "evidence": "npm run test:domain — 36/36 logic checks (bigint literals, phase semantics, blocked-Config matching, all five budget violations, legacy target preservation)"
+    },
+    {
+      "id": "G10",
+      "case": "ReadyToMigrate with pending/failed migration",
+      "expected": "Recovery scenario shows pending state, keeps hash, suppresses repeated prompts",
+      "verifiedBy": "creator manager Recovery tab, transaction page",
+      "executed": false,
+      "evidence": "UI-level case; requires a running Next.js app/browser, unavailable in the authoring sandbox"
+    },
+    {
+      "id": "G11",
+      "case": "Canonical migrated state",
+      "expected": "Graduated only with status 3 and recorded pool; same token URL retained",
+      "verifiedBy": "token detail graduation panel, terminal columns",
+      "executed": false,
+      "evidence": "UI-level case; requires a running Next.js app/browser, unavailable in the authoring sandbox"
+    },
+    {
+      "id": "G12",
+      "case": "Existing stuck curve",
+      "expected": "Page reports the real blocker and does not ask for donated tokens",
+      "verifiedBy": "copy + disabled actions in creator manager",
+      "executed": false,
+      "evidence": "UI-level case; requires a running Next.js app/browser, unavailable in the authoring sandbox"
+    },
+    {
+      "id": "G13",
+      "case": "Last-fill fee / refund / rounding",
+      "expected": "Exact bigint arithmetic, no float token amounts",
+      "verifiedBy": "trade-panel quotes (display conversion only at the boundary)",
+      "executed": false,
+      "evidence": "UI-level case; requires a running Next.js app/browser, unavailable in the authoring sandbox"
+    }
+  ],
+  "executionNote": "Executed with `npm run test:domain`: 36 logic checks and 14 server checks pass on Node 24 with strict TypeScript. Those cover the bigint target literal, 18-decimal round-trip, phase semantics (status 2 vs 3), exact blocked-Config matching, all budget invariants (valid plan, underfunded plan, unreachable target, zero-threshold inventory), standard-vs-own target labelling, price from reserves, deterministic candles/time buckets, vesting caps and upload byte validation/storage round-trip. UI rendering, wallet signing and `next build` could not run: the sandbox caps a process at ~300 MB and `next build` aborts before compilation. Those remain unexecuted and are not claimed as observed.",
+  "liveBlockers": [
+    "No registered Config identity (chain + registry + configId + configHash) or owner signature",
+    "No recipient, fee split or supply/curve/destination choices",
+    "No verified Ammora deployment or runtime capability attestation",
+    "No indexed history service for live charts",
+    "No media provider connection for live metadata publication"
+  ]
+}

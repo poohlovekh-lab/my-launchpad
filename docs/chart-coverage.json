@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "requestedEngine": "tradingview-advanced-charts",
+  "implementedEngine": {
+    "preview": "tradingview-lightweight-charts",
+    "package": "lightweight-charts",
+    "version": "4.2.3",
+    "attribution": "Visible footer line inside the chart card with a link to the official Lightweight Charts site",
+    "notice": "Lightweight Charts is a separate TradingView product. It is not evidence that Advanced Charts passed."
+  },
+  "advancedAccess": {
+    "status": "SETUP_REQUIRED_ADVANCED_CHARTS_ACCESS",
+    "assetProvisioning": "Not present. No restricted library file is committed, fetched or bundled.",
+    "whereShown": "Token detail chart header badge and docs/SETUP_REQUIRED.md",
+    "datafeedContract": "onReady, searchSymbols, resolveSymbol, getBars, subscribeBars, unsubscribeBars implemented against the same adapter in src/lib/chart/adapter.ts#createAdvancedDatafeed",
+    "timeUnits": "Advanced Charts bar.time = UTC milliseconds (toAdvancedBar multiplies by 1000); Lightweight intraday = UTC seconds; daily buckets align to 00:00 UTC"
+  },
+  "datasetIdentity": {
+    "keyFields": [
+      "chainId",
+      "token",
+      "quoteSymbol",
+      "venue.kind + venue.address (pool or curve)",
+      "metric",
+      "denomination",
+      "resolution"
+    ],
+    "example": "chain:91342|token:0xf6687d406536a69d96c4ee9e0376fcc672d579f4|quote:WETH|venue:pool:0xeb41c99196953c1dbf67526e83874066edca69e3|metric:price|denom:quote|res:15m",
+    "duplicateTickerRule": "Resolved by contract address only; the URL carries chainId + token.",
+    "postGraduation": "The token URL is unchanged. Venue provenance (curve vs pool) is disclosed in the dataset key and the chart header."
+  },
+  "intervals": [
+    "1m",
+    "5m",
+    "15m",
+    "1h",
+    "4h",
+    "1d"
+  ],
+  "modes": {
+    "chartStyle": [
+      "candles",
+      "line"
+    ],
+    "denomination": [
+      "WETH (quote)",
+      "market cap (total-supply basis)"
+    ],
+    "unavailable": [
+      "USD (no sourced historical rate)"
+    ],
+    "controls": [
+      "crosshair OHLC/time/volume readout",
+      "zoom",
+      "pan",
+      "fit",
+      "reset",
+      "fullscreen",
+      "accessible OHLC table"
+    ]
+  },
+  "dataSource": {
+    "demo": "Deterministic fixture ending 2026-12-03 19:00 UTC; last close pinned to the reserve-implied price so chart and graduation panel cannot disagree.",
+    "live": "unavailable — no indexed OHLCV service is configured. The live adapter returns an explicit unavailable result and never falls back to fixtures.",
+    "tradesAggregation": "DEMO trades in the Trades tab are derived from the same deterministic adapter.",
+    "emptyStates": [
+      "loading",
+      "no history yet",
+      "engine error with retry",
+      "unknown token identity",
+      "unavailable USD/market-cap denominator"
+    ]
+  },
+  "reactAndMobile": {
+    "creation": "Chart created only after client mount inside useEffect; dynamic import of lightweight-charts.",
+    "cleanup": "ResizeObserver disconnect, crosshair unsubscribe, chart.remove(), cancelled flag for strict-mode remount and pending imports.",
+    "mobile": "Fixed 320 px mobile height, toolbar wraps, no horizontal page scroll, fullscreen focus restored on exit."
+  },
+  "expectedVsObserved": [
+    {
+      "case": "Two distinct tokens, including a graduated asset",
+      "expected": "Different candles, OHLC and volume per token identity",
+      "observed": "Not rendered: authoring sandbox enforces a ~300 MB cap and cannot run Next.js/browser. Type-check passes.",
+      "status": "not-executed"
+    },
+    {
+      "case": "Interval and style switches",
+      "expected": "1m/5m/15m/1h/4h/1D and candle/line re-render with correct aggregation",
+      "observed": "Code path prepared; not executed in sandbox.",
+      "status": "not-executed"
+    },
+    {
+      "case": "Token A → B while callbacks pending",
+      "expected": "Effect cleanup removes A's chart and subscriptions; B gets only B data",
+      "observed": "Implementation uses a cancelled flag and per-effect cleanup; not executed.",
+      "status": "not-executed"
+    },
+    {
+      "case": "Mobile 360/390 px and fullscreen",
+      "expected": "Controls reachable, no scroll trap, focus restored",
+      "observed": "not-executed",
+      "status": "not-executed"
+    },
+    {
+      "case": "Advanced Charts rendering",
+      "expected": "Owner-authorized assets present",
+      "observed": "Assets absent → BLOCKED, label shown.",
+      "status": "blocked"
+    },
+    {
+      "case": "Live indexed history",
+      "expected": "Indexer returns OHLCV with freshness",
+      "observed": "No service configured → BLOCKED.",
+      "status": "blocked"
+    },
+    {
+      "case": "Adapter-level candle correctness",
+      "expected": "Deterministic OHLC with bounds, UTC bucket alignment and dataset identity",
+      "observed": "Executed: 160 deterministic bars per resolution, high/low bounds hold, 15m and 1D buckets align, dataset keys differ per token and use the pool venue for a graduated token.",
+      "status": "executed-adapter-only"
+    }
+  ],
+  "screenshots": [],
+  "consoleOutcome": "No browser session. Adapter behaviour verified by `npm run test:domain`; rendering not observed."
+}

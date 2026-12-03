@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "brand": "My Launchpad",
+  "language": "English (whole surface)",
+  "designIntent": "Clean, professional, light. Product surfaces first; no marketing hero and no wallet requirement to browse.",
+  "tokens": {
+    "graphite": "#18181B",
+    "violetAccent": "#6D28D9",
+    "violetSoft": "#F5F3FF",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#F4F4F5",
+    "border": "#E4E4E7",
+    "positive": "#15803D",
+    "negative": "#B91C1C",
+    "warning": "#B45309",
+    "pageBackground": "#FAFAFA",
+    "radius": { "card": "14px", "control": "10px", "chip": "8px", "pill": "999px" },
+    "shadow": "0 1px 2px rgba(24,24,27,0.04)"
+  },
+  "typography": {
+    "ui": "system sans stack (no webfont fetch at build)",
+    "mono": "system monospace for addresses, hashes, amounts, dataset keys",
+    "scale": { "pageTitle": "22–26px semibold", "sectionTitle": "13px semibold", "body": "13–13.5px", "meta": "11–11.5px", "number": "12.5–17px mono tabular" }
+  },
+  "layout": {
+    "maxWidth": "1280px (max-w-7xl)",
+    "breakpoints": ["360px phone", "640px sm", "768px md", "1024px lg", "1280px xl"],
+    "noHorizontalPageScroll": true,
+    "tableStrategy": "Data tables scroll inside their own container with a min-width; the page never scrolls sideways.",
+    "chartHeight": "320px phone / 420px md+",
+    "tradePanel": "Right column on lg+, stacks below the chart on phone; never sticky over the chart."
+  },
+  "navigation": {
+    "desktop": ["Discover", "Terminal", "Creator", "Rewards", "Portfolio", "Create", "More (watchlist, revenue, releases, liquidity, earn, activity, settings, help)", "Connect wallet"],
+    "mobile": ["Discover", "Terminal", "Create", "Portfolio", "Create", "More drawer (all destinations + search)"],
+    "walletMenu": ["Public profile", "Activity", "Settings", "Network", "Disconnect"],
+    "operator": "Shown only in the Operator DEMO role; direct URL access still requires server authorization",
+    "footer": ["Help", "Fee explanation", "Terms", "Privacy", "Support channel (not configured)"]
+  },
+  "components": [
+    "PageHeader", "Section", "Stat", "Badge (neutral/brand/ok/warn/danger/demo)", "Notice (info/warn/error/ok)",
+    "EmptyState", "TokenMark (generated gradient art)", "Progress", "KeyValue", "DemoDataNote", "TableShell",
+    "CopyButton", "ShareButton", "ReportButton (dialog)", "WatchlistButton", "TokenExplorer", "TradingChart",
+    "TradePanel", "ImageUploader", "CreateWizard", "ClaimPanel", "TerminalBoard", "CommandExplorer",
+    "OperatorWorkspace", "PreferencesForm", "AccountGate", "NetworkBanner", "ConnectButton", "ExportButton"
+  ],
+  "stateVocabulary": {
+    "surfaces": ["loading skeleton", "empty", "unavailable (never zero)", "recoverable error + retry", "invalid parameter", "not found", "disconnected", "wrong network", "unauthorized", "unsupported capability", "setup required", "pending / verified / reverted / unknown"],
+    "consistency": "The same state components are used on every page; no page invents its own error styling."
+  },
+  "excluded": ["Community page/nav", "token discussion tab", "social feed", "comments", "posting", "chat", "moderation tooling"],
+  "accessibility": [
+    "Skip link and single H1 per page",
+    "Focus-visible ring on every interactive element",
+    "aria-pressed / aria-selected on chips and tabs",
+    "Escape closes the wallet panel, mobile nav and report dialog",
+    "Progress bars expose aria-valuenow and a label",
+    "prefers-reduced-motion disables animation",
+    "Charts have a textual OHLC table alternative"
+  ]
+}

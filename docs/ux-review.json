@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "reviewedHow": "Static review of every route and component against the reviewed spec pages, plus executed domain/storage checks. No rendered browser review was possible: the authoring sandbox caps memory and cannot run Next.js.",
+  "issuesFoundAndFixed": [
+    {
+      "id": "UX-1",
+      "area": "Chart lifecycle",
+      "issue": "The chart container was hidden until the engine reported ready, so createChart could have been given a 0-width element.",
+      "fix": "Container is always mounted; loading/empty/error are overlays above it. ResizeObserver keeps width/height in sync.",
+      "status": "fixed"
+    },
+    {
+      "id": "UX-2",
+      "area": "Connected wallet",
+      "issue": "A real wallet would have seen DEMO holdings with no explanation.",
+      "fix": "AccountGate shows a notice that live account reads are not wired and figures remain DEMO.",
+      "status": "fixed"
+    },
+    {
+      "id": "UX-3",
+      "area": "Config #6 revalidation",
+      "issue": "Typing Config 6 only in an advanced field could have been overlooked by a review step.",
+      "fix": "The wizard computes the blocked identity live, disables Continue/Create and shows an alert.",
+      "status": "fixed"
+    },
+    {
+      "id": "UX-4",
+      "area": "Report flow",
+      "issue": "A report dialog that silently “submits” to nowhere would be dishonest.",
+      "fix": "Dialog states that no channel is configured, keeps nothing server-side, and shows the operator setup action.",
+      "status": "fixed"
+    },
+    {
+      "id": "UX-5",
+      "area": "Graduation wording",
+      "issue": "Legacy curves could be mislabelled as the 6.5 WETH profile.",
+      "fix": "Target wording follows the curve's exact raw threshold; SBLE keeps 0.05 WETH and is tested.",
+      "status": "fixed"
+    }
+  ],
+  "openQuestionsForOwner": [
+    "Approved service terms and privacy policy text, entity name, governing law and a data-protection contact",
+    "A real support channel (email or ticket queue) for Help and Report",
+    "Whether a rewards programme exists; if so, its rules and calculation window",
+    "Which media provider to connect (Cloudinary recommended; Supabase/Pinata alternatives)",
+    "Any acceptance of the illustrative fee (1.00%) and slippage (1.00%) shown in the DEMO trade panel"
+  ],
+  "accessibilityChecklist": [
+    { "item": "Skip link + single H1", "status": "code-reviewed" },
+    { "item": "Focus-visible styling", "status": "code-reviewed" },
+    { "item": "Chips expose aria-pressed/aria-selected", "status": "code-reviewed" },
+    { "item": "Escape closes dialogs", "status": "code-reviewed" },
+    { "item": "Text alternative for charts", "status": "code-reviewed" },
+    { "item": "360px layout", "status": "code-reviewed, not rendered" },
+    { "item": "Contrast of muted text on white", "status": "code-reviewed (zinc-500/600 on white)" }
+  ],
+  "honestyChecklist": [
+    "No metric replaced with zero when a read fails",
+    "Status 2 never counted as graduated",
+    "Local upload never presented as live metadata",
+    "No invented support contact, APR, points or report delivery",
+    "No signature or transaction performed anywhere in the build"
+  ]
+}

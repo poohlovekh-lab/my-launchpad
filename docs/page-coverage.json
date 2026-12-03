@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "app": "My Launchpad",
+  "generatedAt": "2026-12-03",
+  "sourceReviewDate": "2026-11-17",
+  "declaredPageCount": 27,
+  "implementedRouteCount": 27,
+  "status": "All 27 declared routes are implemented as Next.js App Router pages rendering honest DEMO data; no route is a placeholder and no live financial action is wired.",
+  "routes": [
+    {
+      "id": "home",
+      "title": "Home",
+      "route": "/",
+      "routeFile": "src/app/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "explore",
+      "title": "Explore launches",
+      "route": "/launches",
+      "routeFile": "src/app/launches/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "watchlist",
+      "title": "Watchlist",
+      "route": "/watchlist",
+      "routeFile": "src/app/watchlist/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor / account",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "token",
+      "title": "Token detail and trading",
+      "route": "/launch/[chainId]/[token]",
+      "routeFile": "src/app/launch/[chainId]/[token]/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor / trader",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "create",
+      "title": "Create a token",
+      "route": "/create",
+      "routeFile": "src/app/create/page.tsx",
+      "fileExists": true,
+      "audience": "Creator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "create-result",
+      "title": "Creation result and recovery",
+      "route": "/create/result/[chainId]/[hash]",
+      "routeFile": "src/app/create/result/[chainId]/[hash]/page.tsx",
+      "fileExists": true,
+      "audience": "Creator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "profile",
+      "title": "Public creator / wallet profile",
+      "route": "/profile/[chainId]/[address]",
+      "routeFile": "src/app/profile/[chainId]/[address]/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "portfolio",
+      "title": "My portfolio",
+      "route": "/portfolio",
+      "routeFile": "src/app/portfolio/page.tsx",
+      "fileExists": true,
+      "audience": "Connected account",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "activity",
+      "title": "Activity and updates",
+      "route": "/activity",
+      "routeFile": "src/app/activity/page.tsx",
+      "fileExists": true,
+      "audience": "Connected account",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "creator",
+      "title": "My launches",
+      "route": "/creator",
+      "routeFile": "src/app/creator/page.tsx",
+      "fileExists": true,
+      "audience": "Creator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "creator-launch",
+      "title": "Manage one launch",
+      "route": "/creator/[chainId]/[token]",
+      "routeFile": "src/app/creator/[chainId]/[token]/page.tsx",
+      "fileExists": true,
+      "audience": "Authorized creator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "revenue",
+      "title": "Revenue and claims",
+      "route": "/revenue",
+      "routeFile": "src/app/revenue/page.tsx",
+      "fileExists": true,
+      "audience": "Eligible owner / beneficiary",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "vesting",
+      "title": "Token releases",
+      "route": "/vesting",
+      "routeFile": "src/app/vesting/page.tsx",
+      "fileExists": true,
+      "audience": "Recipient / creator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "vesting-lock",
+      "title": "Release schedule detail",
+      "route": "/vesting/[chainId]/[lock]",
+      "routeFile": "src/app/vesting/[chainId]/[lock]/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor / authorized recipient",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "liquidity",
+      "title": "Liquidity overview",
+      "route": "/liquidity",
+      "routeFile": "src/app/liquidity/page.tsx",
+      "fileExists": true,
+      "audience": "Liquidity provider",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "liquidity-position",
+      "title": "Manage a liquidity position",
+      "route": "/liquidity/[chainId]/[model]/[positionKey]",
+      "routeFile": "src/app/liquidity/[chainId]/[model]/[positionKey]/page.tsx",
+      "fileExists": true,
+      "audience": "Authorized position role",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "earn",
+      "title": "Earn and distributions",
+      "route": "/earn",
+      "routeFile": "src/app/earn/page.tsx",
+      "fileExists": true,
+      "audience": "Participant",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "earn-module",
+      "title": "Program detail and exit",
+      "route": "/earn/[module]/[chainId]/[contract]",
+      "routeFile": "src/app/earn/[module]/[chainId]/[contract]/page.tsx",
+      "fileExists": true,
+      "audience": "Eligible participant / operator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "transaction",
+      "title": "Transaction receipt and recovery",
+      "route": "/transactions/[chainId]/[hash]",
+      "routeFile": "src/app/transactions/[chainId]/[hash]/page.tsx",
+      "fileExists": true,
+      "audience": "Account / public receipt viewer",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "settings",
+      "title": "My settings",
+      "route": "/settings",
+      "routeFile": "src/app/settings/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor / authenticated account",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "getting-started",
+      "title": "Get started and connect",
+      "route": "/get-started",
+      "routeFile": "src/app/get-started/page.tsx",
+      "fileExists": true,
+      "audience": "New user",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "help",
+      "title": "Help and support",
+      "route": "/help",
+      "routeFile": "src/app/help/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "terms",
+      "title": "Service terms",
+      "route": "/terms",
+      "routeFile": "src/app/terms/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy information",
+      "route": "/privacy",
+      "routeFile": "src/app/privacy/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "operator",
+      "title": "Operator workspace",
+      "route": "/operator",
+      "routeFile": "src/app/operator/page.tsx",
+      "fileExists": true,
+      "audience": "Authorized operator",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "terminal",
+      "title": "Launch terminal",
+      "route": "/terminal",
+      "routeFile": "src/app/terminal/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    },
+    {
+      "id": "rewards",
+      "title": "Points and rewards",
+      "route": "/rewards",
+      "routeFile": "src/app/rewards/page.tsx",
+      "fileExists": true,
+      "audience": "Visitor / connected account",
+      "status": "implemented-demo-data",
+      "dataSource": "deterministic DEMO fixtures where an account/indexer would be required",
+      "liveData": false,
+      "notes": "Live read/write remains blocked until a verified deployment and approved graduation Config exist."
+    }
+  ],
+  "globalStates": [
+    {
+      "state": "loading",
+      "where": "app/loading.tsx, chart loading, wallet connecting",
+      "implemented": true
+    },
+    {
+      "state": "empty",
+      "where": "explorer, watchlist, activity filters, holders, releases, terminal columns",
+      "implemented": true
+    },
+    {
+      "state": "recoverable error",
+      "where": "app/error.tsx (reset), chart retry, upload retry, readiness re-check",
+      "implemented": true
+    },
+    {
+      "state": "offline/stale data",
+      "where": "data-failure DEMO scenario labels every metric Unavailable",
+      "implemented": true
+    },
+    {
+      "state": "invalid chain/address/hash",
+      "where": "token, profile, transaction, lock and manager routes validate params",
+      "implemented": true
+    },
+    {
+      "state": "not found",
+      "where": "app/not-found.tsx + per-route not-found panels",
+      "implemented": true
+    },
+    {
+      "state": "disconnected when account is required",
+      "where": "AccountGate on portfolio/activity/revenue/vesting",
+      "implemented": true
+    },
+    {
+      "state": "wrong network",
+      "where": "header NetworkBanner, trade panel, get-started",
+      "implemented": true
+    },
+    {
+      "state": "unauthorized",
+      "where": "operator PATCH/POST return 403 without OPERATOR_TOKEN",
+      "implemented": true
+    },
+    {
+      "state": "unsupported capability",
+      "where": "liquidity/earn actions disabled with reasons; SETUP_REQUIRED chart label",
+      "implemented": true
+    },
+    {
+      "state": "setup required",
+      "where": "SETUP_REQUIRED_ADVANCED_CHARTS_ACCESS, deploy readiness, storage",
+      "implemented": true
+    },
+    {
+      "state": "pending/reverted/rejected/unknown transaction",
+      "where": "create result, transaction receipt, activity, reconciliation",
+      "implemented": true
+    }
+  ],
+  "excludedFeaturesConfirmedAbsent": [
+    "Community page or navigation",
+    "Token discussion tabs",
+    "Social feed, comments, posting, chat",
+    "Community moderation infrastructure"
+  ],
+  "missing": [],
+  "verification": {
+    "typecheck": "npx tsc --noEmit (strict) — pass",
+    "domainChecks": "npm run test:domain — 36/36",
+    "serverChecks": "npm run test:domain — 14/14",
+    "build": "not run (sandbox memory cap)",
+    "browser": "not run"
+  }
+}

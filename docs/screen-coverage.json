@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-03",
+  "note": "This is the screen-level companion to docs/page-coverage.json. It records which sections each screen actually renders; the route/file table lives in page-coverage.json.",
+  "screens": [
+    { "id": "home", "sections": ["featured strip", "market summary", "full searchable feed (table/grid, filters, sort, paging)"], "primaryState": "DEMO data" },
+    { "id": "explore", "sections": ["search", "New/Trending/Near graduation/Graduated tabs", "sort", "table/grid", "pagination", "URL state"], "primaryState": "DEMO data with data-failure scenario" },
+    { "id": "watchlist", "sections": ["saved list", "remove", "clear", "empty state", "unavailable-entry explanation"], "primaryState": "browser-local" },
+    { "id": "token", "sections": ["header actions (copy/share/save/report)", "chart", "trades", "holders", "about/allocation", "releases", "graduation panel", "trade panel"], "primaryState": "DEMO data, quote → review → DEMO receipt" },
+    { "id": "create", "sections": ["5-step wizard", "live preview", "upload", "policy", "blocked-Config revalidation", "draft save/resume"], "primaryState": "live Create blocked, DEMO usable" },
+    { "id": "create-result", "sections": ["pending state", "receipt identity", "recovery actions", "what pending/verified/reverted will show"], "primaryState": "pending / unknown, never a false success" },
+    { "id": "profile", "sections": ["address identity", "created launches", "what is not public"], "primaryState": "empty for an address with no launches" },
+    { "id": "portfolio", "sections": ["summary stats", "holdings with valuation coverage", "LP positions", "claimable & releases"], "primaryState": "account gate + DEMO holdings" },
+    { "id": "activity", "sections": ["kind/status filters", "records", "export CSV", "pending actions"], "primaryState": "coverage labels per row" },
+    { "id": "creator", "sections": ["stats", "owned launches", "drafts", "setup issues"], "primaryState": "account gate + DEMO launches" },
+    { "id": "creator-launch", "sections": ["overview", "metadata (read-only)", "trading & graduation", "fees & recipients", "allocations & releases", "recovery"], "primaryState": "immutable economics explained" },
+    { "id": "revenue", "sections": ["summary", "sources table", "claim review", "payment history"], "primaryState": "claims disabled with reason" },
+    { "id": "vesting", "sections": ["active locks", "completed locks", "standalone-lock gate"], "primaryState": "account gate + DEMO locks" },
+    { "id": "vesting-lock", "sections": ["lock identity", "schedule", "history", "claim panel", "restrictions"], "primaryState": "public read, recipient-only claim" },
+    { "id": "liquidity", "sections": ["stats", "positions", "available pools", "model notes"], "primaryState": "actions disabled with capability reason" },
+    { "id": "liquidity-position", "sections": ["identity", "principal & fees", "lifecycle", "owner"], "primaryState": "locked position cannot close" },
+    { "id": "earn", "sections": ["programme cards with capability state", "no-invented-returns note", "exit paths"], "primaryState": "mixed available/setup-required/blocked" },
+    { "id": "earn-module", "sections": ["programme terms", "actions per module", "honest capability notice"], "primaryState": "disabled with reasons" },
+    { "id": "transaction", "sections": ["receipt identity", "parsed events", "coverage", "recovery"], "primaryState": "unknown outcome is not a failure or success" },
+    { "id": "settings", "sections": ["interface (fixed)", "trading defaults", "wallet & network", "local data reset", "scope explainer"], "primaryState": "browser-local preferences" },
+    { "id": "getting-started", "sections": ["network", "wallet setup", "quote asset & gas", "return to task", "safety"], "primaryState": "optional wallet" },
+    { "id": "help", "sections": ["FAQ", "fee explanation", "error/recovery help", "support channel not configured"], "primaryState": "no invented contact" },
+    { "id": "terms", "sections": ["draft notice", "6 clauses", "operational status"], "primaryState": "draft, not approved" },
+    { "id": "privacy", "sections": ["what is stored", "where/how long", "what the app does not do", "controls", "contact/version"], "primaryState": "draft matching real behaviour" },
+    { "id": "operator", "sections": ["overview", "launches", "configs/fees + budget check", "capabilities", "data health", "reconciliation", "branding & storage", "reports", "deployment"], "primaryState": "auth-gated mutations" },
+    { "id": "terminal", "sections": ["three lifecycle columns", "bounded refresh/pause", "203-command explorer", "dry run"], "primaryState": "no duplicate or invented migration state" },
+    { "id": "rewards", "sections": ["not-configured state", "programme-rules placeholder", "points history", "no-invented-rewards notice"], "primaryState": "not configured" }
+  ],
+  "globalStatesCovered": 12,
+  "sharedInteractionsCovered": [
+    "global search", "wallet connect/change/disconnect/network switch with return-to-task",
+    "trade quote/review/receipt", "image upload with retry", "copy/share canonical URL",
+    "watchlist save/remove", "report dialog", "responsive nav + keyboard dialogs",
+    "local readiness + durable persistence + DEMO scenario links + authenticated deployment review (blocked with reason)"
+  ]
+}
