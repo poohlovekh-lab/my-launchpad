@@ -5,7 +5,7 @@
 - 저장소: `poohlovekh-lab/my-launchpad` (`main`)
 - 검사 시각: 2026-12-03 20:55–21:20 KST (배포 URL 직접 접속 검사)
 - 검사·수정 커밋: `cb867a6` → `738dec2`
-- 스크린샷: `docs/qa-screenshots/` (10장)
+- 스크린샷: `docs/qa-screenshots/` (11장)
 
 ## 0. 한 줄 요약
 
@@ -146,7 +146,7 @@
 
 스크린샷(저장소 `docs/qa-screenshots/`):
 
-1. `01-desktop-home.png` — 데스크톱 홈(featured·표·역할 전환)
+1. `01-desktop-home.png` — 데스크톱 홈(수정 후: featured·요약·표·역할 전환)
 2. `02-desktop-token-15m-candles.png` — 토큰 상세 15M 캔들
 3. `03-desktop-token-after-fix.png` — 수정 후 토큰 상세(차트·졸업·거래 패널)
 4. `04-desktop-create-upload-preview.png` — 실제 이미지 업로드 미리보기
@@ -156,6 +156,7 @@
 8. `08-desktop-header-after-fix.png` — 수정 후 헤더
 9. `09-mobile390-header-before-fix.png` — 수정 전 390px 헤더(잘림 증거)
 10. `10-desktop-viewtoggle-before-fix.png` — 수정 전 전환 버튼(아이콘 축소 증거)
+11. `11-desktop-home-before-fix.png` — 수정 전 데스크톱 홈(빈 전환 버튼·27px 검색창 증거)
 
 ---
 
