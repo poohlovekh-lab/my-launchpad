@@ -105,9 +105,11 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           <span className="hidden text-[15px] font-semibold tracking-tight sm:block">{brandName}</span>
         </Link>
 
-        <span className="badge badge--demo hidden sm:inline-flex" title="DEMO fixtures only. No live deployment, no real funds.">
-          DEMO MODE
-        </span>
+        <div className="hidden sm:block">
+          <span className="badge badge--demo" title="DEMO fixtures only. No live deployment, no real funds.">
+            DEMO MODE
+          </span>
+        </div>
 
         <nav aria-label="Primary" className="ml-2 hidden items-center gap-0.5 xl:flex">
           {PRIMARY_NAV.map((item) => (
@@ -209,9 +211,11 @@ export function SiteHeader({ brandName }: { brandName: string }) {
             </optgroup>
           </select>
 
-          <Link href="/watchlist" className="btn btn--ghost btn--sm hidden sm:inline-flex" aria-label="Watchlist">
-            <Star aria-hidden className="h-4 w-4" />
-          </Link>
+          <div className="hidden sm:flex">
+            <Link href="/watchlist" className="btn btn--ghost btn--sm" aria-label="Watchlist">
+              <Star aria-hidden className="h-4 w-4" />
+            </Link>
+          </div>
 
           <div className="relative">
             <button
@@ -306,9 +310,11 @@ export function SiteHeader({ brandName }: { brandName: string }) {
             )}
           </div>
 
-          <button type="button" className="btn btn--ghost btn--sm xl:hidden" aria-expanded={mobileOpen} aria-controls="mobile-nav" aria-label="Open navigation" onClick={() => setMobileOpen((open) => !open)}>
-            {mobileOpen ? <X aria-hidden className="h-4 w-4" /> : <Menu aria-hidden className="h-4 w-4" />}
-          </button>
+          <div className="xl:hidden">
+            <button type="button" className="btn btn--ghost btn--sm" aria-expanded={mobileOpen} aria-controls="mobile-nav" aria-label="Open navigation" onClick={() => setMobileOpen((open) => !open)}>
+              {mobileOpen ? <X aria-hidden className="h-4 w-4" /> : <Menu aria-hidden className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </div>
 
