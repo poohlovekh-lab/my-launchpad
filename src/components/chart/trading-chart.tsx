@@ -105,6 +105,7 @@ export function TradingChart({ tokenAddress }: { tokenAddress: string }) {
             fontFamily: 'ui-sans-serif, system-ui, sans-serif',
           },
           grid: { vertLines: { color: '#F1F1F3' }, horzLines: { color: '#F1F1F3' } },
+          localization: { locale: 'en-US' },
           rightPriceScale: { borderColor: siteConfig.theme.border },
           timeScale: { borderColor: siteConfig.theme.border, timeVisible: true, secondsVisible: false },
           crosshair: { mode: CrosshairMode.Normal },

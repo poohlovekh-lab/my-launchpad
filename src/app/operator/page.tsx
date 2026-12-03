@@ -16,7 +16,7 @@ export default async function OperatorPage({ searchParams }: { searchParams: Pro
   return (
     <div className="space-y-4">
       <PageHeader
-        eyebrow="Authorized operator"
+        eyebrow="Operator surface · DEMO"
         title="Operator workspace"
         description="Config review, capabilities, data health, reconciliation, branding, reports and deployment readiness. Mutations are checked server-side; the DEMO role selector grants no authority."
         actions={

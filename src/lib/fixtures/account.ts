@@ -68,7 +68,7 @@ export const DEMO_VESTING_LOCKS: readonly VestingLock[] = [
     recipient: '0x8a311cecf2a746c87700599d6d311d2c7cb09eed',
     funder: '0x089b29901f930b30e91cc5c01e3edb57d8166696',
     totalRaw: 40_000_000_000_000_000_000_000n,
-    claimedRaw: 10_000_000_000_000_000_000_000n,
+    claimedRaw: 3_000_000_000_000_000_000_000n,
     start: '2026-10-15T00:00:00.000Z',
     cliffSeconds: 2_592_000,
     periodSeconds: 31_536_000,

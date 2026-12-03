@@ -53,6 +53,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [walletOpen, setWalletOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const mobilePanelRef = useRef<HTMLDivElement | null>(null);
   const walletPanelRef = useRef<HTMLDivElement | null>(null);
@@ -62,6 +63,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
     setMobileOpen(false);
     setMoreOpen(false);
     setWalletOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -69,6 +71,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
       if (event.key !== 'Escape') return;
       setMobileOpen(false);
       setMoreOpen(false);
+      setSearchOpen(false);
       if (walletOpen) {
         setWalletOpen(false);
         walletButtonRef.current?.focus();
@@ -83,13 +86,14 @@ export function SiteHeader({ brandName }: { brandName: string }) {
     const trimmed = query.trim();
     router.push(trimmed ? `/launches?q=${encodeURIComponent(trimmed)}` : '/launches');
     setMobileOpen(false);
+    setSearchOpen(false);
   };
 
   const isOperatorRole = scenarioId === 'operator';
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-7xl items-center gap-3 px-3 py-2.5 sm:px-6">
+      <div className="mx-auto flex w-full max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2" aria-label={`${brandName} home`}>
           <span
             aria-hidden
@@ -101,7 +105,7 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           <span className="hidden text-[15px] font-semibold tracking-tight sm:block">{brandName}</span>
         </Link>
 
-        <span className="badge badge--demo" title="DEMO fixtures only. No live deployment, no real funds.">
+        <span className="badge badge--demo hidden sm:inline-flex" title="DEMO fixtures only. No live deployment, no real funds.">
           DEMO MODE
         </span>
 
@@ -135,25 +139,47 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           </div>
         </nav>
 
-        <form onSubmit={submitSearch} role="search" className="ml-auto hidden min-w-0 max-w-[240px] flex-1 items-center md:flex">
-          <label htmlFor="global-search" className="sr-only">
-            Search tokens by name, symbol or address
-          </label>
-          <div className="relative w-full">
-            <Search aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-            <input
-              id="global-search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search token or 0x…"
-              className="input h-9 pl-8 text-[13px]"
-              autoComplete="off"
-            />
-          </div>
-        </form>
+        <div className="relative ml-auto hidden md:block">
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            aria-expanded={searchOpen}
+            aria-controls="global-search-panel"
+            aria-label="Search tokens"
+            onClick={() => setSearchOpen((open) => !open)}
+          >
+            <Search aria-hidden className="h-4 w-4" />
+          </button>
+          {searchOpen && (
+            <form
+              id="global-search-panel"
+              onSubmit={submitSearch}
+              role="search"
+              className="absolute right-0 top-10 z-50 w-[320px] max-w-[calc(100vw-1.5rem)] rounded-xl border border-zinc-200 bg-white p-2 shadow-xl"
+            >
+              <label htmlFor="global-search" className="sr-only">
+                Search tokens by name, symbol or address
+              </label>
+              <div className="flex items-center gap-1.5">
+                <input
+                  id="global-search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Name, symbol or 0x…"
+                  className="input h-9 text-[13px]"
+                  autoComplete="off"
+                  autoFocus
+                />
+                <button type="submit" className="btn btn--secondary btn--sm shrink-0">
+                  Go
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
 
-        <div className="flex items-center gap-1.5">
-          <label htmlFor="scenario-select" className="hidden text-[11px] font-medium text-zinc-500 lg:block">
+        <div className="ml-auto flex items-center gap-1.5">
+          <label htmlFor="scenario-select" className="hidden whitespace-nowrap text-[11px] font-medium text-zinc-500 lg:block">
             DEMO role
           </label>
           <select

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { ArrowUpRight, LayoutGrid, List, Search, SlidersHorizontal } from 'lucide-react';
@@ -63,6 +63,15 @@ export function TokenExplorer({ initialTab = 'all', dense = false }: { initialTa
   const view = params.get('view') === 'grid' ? 'grid' : 'table';
   const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
 
+  // The URL is the source of truth, but a controlled input bound straight to it
+  // drops characters when router.replace lags behind typing, so the field keeps
+  // its own draft and the URL follows after a short pause.
+  const [queryDraft, setQueryDraft] = useState(query);
+
+  useEffect(() => {
+    setQueryDraft(query);
+  }, [query]);
+
   const update = useCallback(
     (patch: Record<string, string | null>) => {
       const next = new URLSearchParams(params.toString());
@@ -74,6 +83,12 @@ export function TokenExplorer({ initialTab = 'all', dense = false }: { initialTa
     },
     [params, pathname, router],
   );
+
+  useEffect(() => {
+    if (queryDraft === query) return;
+    const timer = window.setTimeout(() => update({ q: queryDraft, page: null }), 250);
+    return () => window.clearTimeout(timer);
+  }, [queryDraft, query, update]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -122,9 +137,9 @@ export function TokenExplorer({ initialTab = 'all', dense = false }: { initialTa
           <input
             id="explorer-search"
             className="input pl-9"
-            value={query}
+            value={queryDraft}
             placeholder="Search name, symbol, 0x token or creator address"
-            onChange={(event) => update({ q: event.target.value, page: null })}
+            onChange={(event) => setQueryDraft(event.target.value)}
             autoComplete="off"
           />
         </div>

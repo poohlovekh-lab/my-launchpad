@@ -109,7 +109,7 @@ export function PreferencesForm() {
               type="number"
               min={10}
               max={500}
-              value={prefs.slippageBps}
+              value={prefs.slippageBps === 0 ? '' : prefs.slippageBps}
               onChange={(event) => setPrefs((current) => ({ ...current, slippageBps: Number(event.target.value) }))}
             />
             <p className="hint">{(prefs.slippageBps / 100).toFixed(2)}% · allowed range 0.10%–5.00%</p>
@@ -124,7 +124,7 @@ export function PreferencesForm() {
               type="number"
               min={1}
               max={120}
-              value={prefs.deadlineMinutes}
+              value={prefs.deadlineMinutes === 0 ? '' : prefs.deadlineMinutes}
               onChange={(event) => setPrefs((current) => ({ ...current, deadlineMinutes: Number(event.target.value) }))}
             />
             <p className="hint">A stale review is invalidated after this window.</p>

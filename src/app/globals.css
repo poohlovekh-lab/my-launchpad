@@ -47,6 +47,11 @@ a {
   color: inherit;
 }
 
+/* Icons are fixed-size artwork: never let a tight flex row squash them. */
+svg.lucide {
+  flex: 0 0 auto;
+}
+
 :focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
