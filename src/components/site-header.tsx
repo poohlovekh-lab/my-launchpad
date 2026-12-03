@@ -184,7 +184,8 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           </label>
           <select
             id="scenario-select"
-            className="select h-9 w-[128px] text-[12.5px]"
+            className="select h-9 shrink-0 text-[12.5px]"
+            style={{ width: 128 }}
             value={scenarioId}
             onChange={(event) => setScenario(event.target.value as DemoScenarioId)}
             title={scenario.description}

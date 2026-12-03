@@ -147,14 +147,14 @@ export function TokenExplorer({ initialTab = 'all', dense = false }: { initialTa
           <label htmlFor="explorer-sort" className="text-[11.5px] text-zinc-500">
             Sort
           </label>
-          <select id="explorer-sort" className="select h-9 w-[150px] text-[12.5px]" value={sort} onChange={(event) => update({ sort: event.target.value, page: null })}>
+          <select id="explorer-sort" className="select h-9 shrink-0 text-[12.5px]" style={{ width: 150 }} value={sort} onChange={(event) => update({ sort: event.target.value, page: null })}>
             <option value="newest">Newest</option>
             <option value="progress">Graduation progress</option>
             <option value="volume">24h volume</option>
             <option value="holders">Holders</option>
             <option value="name">Name (A–Z)</option>
           </select>
-          <div className="flex rounded-lg border border-zinc-200 p-0.5" role="group" aria-label="View">
+          <div className="flex shrink-0 rounded-lg border border-zinc-200 p-0.5" role="group" aria-label="View">
             <button type="button" className={`chip ${view === 'table' ? 'chip--active' : ''}`} aria-pressed={view === 'table'} onClick={() => update({ view: null })} aria-label="Table view">
               <List aria-hidden className="h-3.5 w-3.5" />
             </button>
