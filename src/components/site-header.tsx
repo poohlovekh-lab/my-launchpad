@@ -324,9 +324,6 @@ export function SiteHeader({ brandName }: { brandName: string }) {
             {item.label}
           </Link>
         ))}
-        <Link href="/create" className="nav-link shrink-0 text-[13px]">
-          Create
-        </Link>
       </nav>
 
       {mobileOpen && (
