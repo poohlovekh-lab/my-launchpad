@@ -48,14 +48,16 @@ export function CommandExplorer() {
         <label htmlFor="command-group" className="sr-only">
           Module
         </label>
-        <select id="command-group" className="select w-full sm:w-[220px]" value={group} onChange={(event) => setGroup(event.target.value)}>
-          <option value="all">All modules ({COMMAND_MODULES.length})</option>
-          {COMMAND_MODULES.map((module) => (
-            <option key={module.group} value={module.group}>
-              {module.group} · {module.commands.length}
-            </option>
-          ))}
-        </select>
+        <div className="w-full shrink-0 sm:w-[220px]">
+          <select id="command-group" className="select" value={group} onChange={(event) => setGroup(event.target.value)}>
+            <option value="all">All modules ({COMMAND_MODULES.length})</option>
+            {COMMAND_MODULES.map((module) => (
+              <option key={module.group} value={module.group}>
+                {module.group} · {module.commands.length}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <p className="text-[11.5px] text-zinc-500">
