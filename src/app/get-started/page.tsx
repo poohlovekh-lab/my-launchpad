@@ -4,6 +4,7 @@ import { Droplets, Fuel, Network, ShieldCheck } from 'lucide-react';
 import { GIWA_SEPOLIA, QUOTE_ASSET } from '@/config/chain';
 import { siteConfig } from '@/config/site';
 import { WalletSetup } from '@/components/onboarding/wallet-setup';
+import { GiwaLivePanel } from '@/components/onboarding/giwa-live-panel';
 import { KeyValue, Notice, PageHeader, Section } from '@/components/ui/kit';
 
 export const metadata: Metadata = { title: 'Get started' };
@@ -37,6 +38,9 @@ export default async function GetStartedPage({ searchParams }: { searchParams: P
                     {GIWA_SEPOLIA.blockExplorerUrl}
                   </a>
                 </p>
+                <div className="mt-3">
+                  <GiwaLivePanel />
+                </div>
               </div>
             </div>
           </Section>

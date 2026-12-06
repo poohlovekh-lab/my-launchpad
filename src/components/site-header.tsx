@@ -105,10 +105,23 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           <span className="hidden text-[15px] font-semibold tracking-tight sm:block">{brandName}</span>
         </Link>
 
-        <div className="hidden sm:block">
+        <div className="hidden sm:flex items-center gap-1.5">
           <span className="badge badge--demo" title="DEMO fixtures only. No live deployment, no real funds.">
             DEMO MODE
           </span>
+          <Link
+            href="/get-started"
+            className={`hidden lg:inline-flex badge ${
+              wallet.status === 'connected' ? 'badge--ok' : wallet.status === 'wrong-network' ? 'badge--warn' : 'badge--neutral'
+            }`}
+            title="Live GIWA Sepolia (91342) RPC & wallet status — separate from DEMO data"
+          >
+            {wallet.status === 'connected'
+              ? 'GIWA 91342 · Wallet'
+              : wallet.status === 'wrong-network'
+                ? 'Wrong network'
+                : 'GIWA 91342 RPC'}
+          </Link>
         </div>
 
         <nav aria-label="Primary" className="ml-2 hidden items-center gap-0.5 xl:flex">
@@ -355,7 +368,12 @@ export function SiteHeader({ brandName }: { brandName: string }) {
           </div>
           <p className="mt-3 flex items-start gap-1.5 text-[11px] text-zinc-500">
             <FlaskConical aria-hidden className="mt-0.5 h-3 w-3 shrink-0" />
-            {scenario.label}: {scenario.description}
+            <span>
+              <strong>DEMO MODE:</strong> {scenario.label} ({scenario.description}) ·{' '}
+              <Link href="/get-started" className="text-violet-700 underline underline-offset-2" onClick={() => setMobileOpen(false)}>
+                GIWA Sepolia (91342) RPC &amp; Wallet
+              </Link>
+            </span>
           </p>
         </div>
       )}

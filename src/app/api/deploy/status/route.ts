@@ -3,6 +3,7 @@ import { GIWA_SEPOLIA } from '@/config/chain';
 import { GRADUATION_PROFILE } from '@/config/graduation';
 import { checkOperator, deploymentBlockedReason } from '@/lib/server/operator';
 import { storageStatus } from '@/lib/server/store';
+import { readGiwaTestnetStatus } from '@/lib/giwa-testnet';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -14,7 +15,7 @@ type Check = { id: string; label: string; status: 'ready' | 'missing' | 'blocked
  * returns a credential value — only whether it exists.
  */
 export async function GET() {
-  const storage = await storageStatus();
+  const [storage, giwa] = await Promise.all([storageStatus(), readGiwaTestnetStatus()]);
   const hasOperatorToken = Boolean(process.env.OPERATOR_TOKEN?.trim());
   const provider = (process.env.MEDIA_PROVIDER ?? 'local').trim();
   const mode = process.env.NEXT_PUBLIC_LAUNCHPAD_MODE === 'live' ? 'live' : 'demo';
@@ -67,15 +68,18 @@ export async function GET() {
       id: 'sdk-deployment',
       label: 'Verified Ammora deployment',
       status: 'blocked',
-      detail:
-        'SDK 0.3.9 is pinned and its types are used, but no live deployment attestation has been performed for this app. Registry addresses alone are not a capability proof.',
+      detail: giwa.ok
+        ? `SDK ${giwa.sdk.version} catalog (GIWA Sepolia ${giwa.chain.actualId}, block #${giwa.chain.blockNumber}) & ConfigRegistry/Factory on-chain bytecode verified via live RPC. Live writes remain blocked until an approved graduation Config and role qualification are completed.`
+        : `SDK ${giwa.sdk.version} catalog loaded, but live GIWA Sepolia RPC check failed (${giwa.error ?? 'unreachable'}).`,
       secretFree: true,
     },
     {
       id: 'chain',
       label: 'Target chain',
-      status: 'ready',
-      detail: `${GIWA_SEPOLIA.name} (${GIWA_SEPOLIA.chainId}) — testnet profile, not a mainnet release.`,
+      status: giwa.ok ? 'ready' : 'blocked',
+      detail: giwa.ok
+        ? `${GIWA_SEPOLIA.name} (${GIWA_SEPOLIA.chainId}) RPC live at block #${giwa.chain.blockNumber} (${giwa.latencyMs}ms) — testnet profile, not a mainnet release.`
+        : `${GIWA_SEPOLIA.name} (${GIWA_SEPOLIA.chainId}) — RPC check failed: ${giwa.error ?? 'unreachable'}.`,
       secretFree: true,
     },
   ];
